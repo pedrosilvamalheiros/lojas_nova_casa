@@ -93,7 +93,7 @@ form input:focus,form select:focus{border-color:var(--azul);outline:none;box-sha
 </head>
 <body>
 <header class="topo"><div class="miolo">
-  <img src="marca/marca-azul.png" alt="Lojas Novacasa" width="410" height="108">
+  <img src="marca/logo-azul.svg" alt="Lojas Novacasa" width="618" height="165">
   <span class="tit">Painel do lojista</span>
   <a class="botao linha esp" href="index.html">Ver o site</a>
 </div></header>
@@ -171,7 +171,7 @@ const NOMES_DESENHOS = { sofa:"Sofá", poltrona:"Poltrona", rack:"Rack", tv:"TV"
 let produtos = LOJA.produtos.map(p => ({ ...p }));
 let editando = null, fotoNova = "", removendo = null;
 
-const salvar = () => { try { localStorage.setItem("novacasa-produtos", JSON.stringify(produtos)); return true; } catch(e) { aviso("Não foi possível salvar: a foto é grande demais. Tente uma foto menor."); return false; } };
+const salvar = () => { try { localStorage.setItem("novacasa-produtos-v2", JSON.stringify(produtos)); return true; } catch(e) { aviso("Não foi possível salvar: a foto é grande demais. Tente uma foto menor."); return false; } };
 const aviso = (t, link) => { const el = $("#toast"); el.innerHTML = esc(t) + (link ? ` <a href="index.html">Ver no site</a>` : ""); el.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove("on"), 3200); };
 const emOferta = p => +p.de > +p.preco;
 
@@ -250,7 +250,7 @@ $("#form").addEventListener("submit", e => {
 $("#restaurar").addEventListener("click", e => {
   const b = e.currentTarget;
   if (!b.classList.contains("conf")) { b.classList.add("conf"); b.textContent = "Confirmar: apagar mudanças"; setTimeout(() => { b.classList.remove("conf"); b.textContent = "Restaurar exemplo"; }, 4000); return; }
-  try { localStorage.removeItem("novacasa-produtos"); } catch(err) {}
+  try { localStorage.removeItem("novacasa-produtos-v2"); } catch(err) {}
   produtos = LOJA.produtosExemplo.map(p => ({ ...p })); b.classList.remove("conf"); b.textContent = "Restaurar exemplo"; desenhar(); aviso("Produtos de exemplo restaurados.", true);
 });
 $("#copiar").addEventListener("click", async () => {

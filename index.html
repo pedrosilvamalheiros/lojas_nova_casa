@@ -9,12 +9,12 @@
 <link rel="icon" href="marca/circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Nunito:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
   --azul:#1200c8;--azul2:#2a1cf0;--azul3:#4b3ff6;--marinho:#0a0080;--noite:#07005a;
   --gelo:#f3f4ff;--gelo2:#e6e8ff;--branco:#fff;--tinta:#0d0d2b;--mudo:#5b5d7e;--linha:#e2e4f3;
-  --verde:#13a35c;--verde2:#0e874b;--alerta:#c0262d;
+  --neon:#2be05a;--ciano:#5ee7ff;--sol:#ffe45c;--verde:#13a35c;--verde2:#0e874b;--alerta:#c0262d;
   --sombra:0 1px 2px rgb(13 13 43/.06),0 8px 24px rgb(18 0 200/.08);
   --sombra2:0 2px 4px rgb(13 13 43/.06),0 20px 48px rgb(18 0 200/.16);
   --mola:cubic-bezier(.34,1.56,.64,1);--suave:cubic-bezier(.2,.8,.2,1);
@@ -105,11 +105,37 @@ button,input,select{font:inherit;color:inherit}
 .sugestoes .nada{padding:18px;color:var(--mudo);text-align:center}
 
 /* hero */
-.hero{position:relative;background:var(--azul);color:#fff;text-align:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(120px,13vw,170px)}
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#2f2bff 0%,var(--azul) 48%,#0b0098 100%);color:#fff;text-align:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(120px,13vw,170px)}
 .fundo-hero{position:absolute;inset:0;overflow:hidden;z-index:1}
 .fundo-hero::before{content:"";position:absolute;left:50%;top:44%;width:min(1100px,150vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--azul2) 0 38%,transparent 38.2%),radial-gradient(circle,rgb(255 255 255/.05) 0 54%,transparent 54.2%),radial-gradient(circle,rgb(255 255 255/.035) 0 70%,transparent 70.2%)}
 .hero .miolo{position:relative;z-index:5;max-width:820px}
-.hero .logo-hero{width:min(440px,78vw);margin:0 auto 26px}
+.hero .logo-vivo{margin:0 auto 22px}
+/* logo vivo: letras montam, brilho passa, flutua, inclina com o mouse e pula ao clicar */
+.logo-vivo{position:relative;width:min(500px,82vw);perspective:900px;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;padding:0;display:block}
+.logo-vivo::before{content:"";position:absolute;inset:-40% 0;background:radial-gradient(closest-side,rgb(94 231 255/.22),rgb(94 231 255/.06) 60%,transparent);opacity:0;animation:lvHalo 1.4s calc(var(--atraso,0s) + .9s) ease-out forwards;pointer-events:none}
+.lv-inclina{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--suave);transform-style:preserve-3d}
+.lv-boia{position:relative;animation:lvBoia 6s calc(var(--atraso,0s) + 2.4s) ease-in-out infinite}
+.logo-vivo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 16px 24px rgb(4 0 70/.5))}
+.logo-vivo path{transform-box:fill-box;transform-origin:50% 100%}
+.lv-lojas path{opacity:0;animation:lvDesce .6s calc(var(--atraso,0s) + .15s + var(--i)*55ms) var(--suave) forwards}
+.lv-nova path{opacity:0;animation:lvCai .95s calc(var(--atraso,0s) + .45s + var(--i)*80ms) var(--suave) forwards}
+.lv-sub path{opacity:0;animation:lvSurge .5s calc(var(--atraso,0s) + 1.3s + var(--i)*28ms) var(--suave) forwards}
+.logo-vivo.pronto path{animation:none;opacity:1;transition:transform .35s var(--mola)}
+.logo-vivo.pronto .lv-nova path:hover{transform:translateY(-9%) scale(1.04)}
+.logo-vivo.pulo .lv-nova path{animation:lvPulo .7s calc(var(--i)*55ms) var(--mola)}
+.logo-vivo.pulo .lv-lojas path,.logo-vivo.pulo .lv-sub path{animation:lvPulo .6s calc(var(--i)*25ms + .1s) var(--mola)}
+.lv-brilho{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(marca/logo-branco.svg) center/100% 100% no-repeat;mask:url(marca/logo-branco.svg) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 42%,rgb(94 231 255/.75) 47%,rgb(255 255 255/.4) 50%,rgb(255 228 92/.75) 53%,transparent 58%);background-size:300% 100%;background-position:120% 0;animation:lvBrilho 7s calc(var(--atraso,0s) + 1.8s) ease-in-out infinite}
+.lv-reflexo{height:calc(min(500px,82vw)*.075);overflow:hidden;margin-top:0;opacity:0;-webkit-mask-image:linear-gradient(rgb(0 0 0/.35),transparent 90%);mask-image:linear-gradient(rgb(0 0 0/.35),transparent 90%);animation:lvAparece 1s calc(var(--atraso,0s) + 1.5s) forwards;pointer-events:none}
+.lv-reflexo img{width:100%;transform:scaleY(-1);filter:blur(1.5px)}
+.faisca{position:absolute;left:var(--x);top:var(--y);width:var(--t);height:var(--t);border-radius:50%;background:var(--c);pointer-events:none;z-index:3}
+@keyframes lvHalo{to{opacity:1}}
+@keyframes lvBoia{50%{transform:translateY(-8px)}}
+@keyframes lvDesce{from{opacity:0;transform:translateY(-60%)}to{opacity:1;transform:none}}
+@keyframes lvCai{0%{opacity:0;transform:translateY(-140%) scale(.9,1.12)}45%{opacity:1;transform:translateY(0) scale(1,1)}60%{transform:translateY(0) scale(1.12,.82)}75%{transform:translateY(-12%) scale(.96,1.05)}88%{transform:translateY(0) scale(1.03,.97)}100%{opacity:1;transform:none}}
+@keyframes lvSurge{from{opacity:0;transform:translateX(-40%)}to{opacity:1;transform:none}}
+@keyframes lvPulo{0%,100%{transform:none}35%{transform:translateY(-22%) scale(.95,1.08)}65%{transform:translateY(0) scale(1.08,.92)}}
+@keyframes lvBrilho{0%{background-position:120% 0}30%,100%{background-position:-20% 0}}
+@keyframes lvAparece{to{opacity:1}}
 .hero h1{font-size:clamp(30px,4vw,50px);font-weight:900;max-width:20ch;margin:0 auto}
 .hero p.lead{font-size:clamp(17px,1.5vw,19px);color:#dcdaff;margin:16px auto 30px;max-width:46ch}
 .hero .busca{max-width:640px;margin:0 auto}
@@ -160,10 +186,25 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ofertas */
-.ofertas{background:var(--noite);color:#fff;position:relative;overflow:hidden}
+.ofertas{background:linear-gradient(160deg,#2418f2 0%,var(--azul) 40%,#090077 100%);color:#fff;position:relative;overflow:hidden}
 .ofertas::after{content:"";position:absolute;right:-200px;top:-260px;width:700px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(75 63 246/.45),transparent 65%);pointer-events:none}
 .ofertas .miolo{position:relative;z-index:1}
 .ofertas .titulo{color:#fff}
+.festival{font:italic 800 clamp(46px,6.4vw,84px)/.86 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--neon);text-shadow:0 4px 0 rgb(4 0 70/.35)}
+.festival span{display:block}
+.festival span:first-child{color:#fff}
+.ofertas .preco{margin:auto -18px 0;padding:12px 18px 14px;background:linear-gradient(120deg,var(--azul),#2a1cf0);color:#fff}
+.ofertas .preco .de{color:#cfccff}
+.ofertas .preco .vista{font:italic 800 42px/1 "Barlow Condensed",Nunito,sans-serif;color:var(--neon)}
+.ofertas .preco .vista small{font-style:normal;color:#dcdaff}
+.ofertas .preco .parc{color:#fff;font-weight:600}
+.ofertas .produto .corpo{padding-bottom:0}
+.ofertas .produto .acoes{margin:0 -18px;padding:12px 18px 16px;background:#2a1cf0}
+.ofertas .produto .acoes .botao{background:#fff;border-color:#fff;color:var(--azul)}
+.ofertas .produto .acoes .botao:hover{background:var(--neon);border-color:var(--neon);color:#04310f}
+.vista sup{font-size:.55em;vertical-align:.7em;margin-left:1px}
+.vista .rs{font-size:.55em;margin-right:3px}
+.etiq.frete{background:var(--neon);color:#04310f}
 .ofertas .sub{color:#c7c5f2}
 .relogio{display:flex;gap:8px;align-items:center}
 .relogio div{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);border-radius:14px;min-width:68px;padding:10px 8px;text-align:center}
@@ -346,7 +387,7 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 
 footer{background:var(--noite);color:#c7c5f2;padding:64px max(5vw,18px) 28px;font-size:15px}
 footer .miolo{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:32px}
-footer .logo-rodape{width:200px;margin-bottom:14px}
+footer .logo-rodape{width:230px;height:auto;margin-bottom:18px}
 footer h4{color:#fff;font:800 16px Nunito,sans-serif;margin:0 0 12px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:#fff;text-decoration:none}
@@ -432,7 +473,7 @@ body.pedido-aberto .painel{transform:none}
 body.pedido-aberto .zap-flutua{display:none}
 
 @media(max-width:560px){.grade{grid-template-columns:1fr 1fr;gap:12px}.grade .produto .corpo{padding:12px}.grade .produto h3{font-size:15px}.grade .preco .vista{font-size:19px}.grade .produto .det,.grade .produto .cat-nome,.grade .preco .vista small{display:none}.grade .produto .acoes .botao{font-size:13.5px;min-height:42px;padding:0 8px;white-space:normal;line-height:1.2}.grade .preco .parc{font-size:12.5px}.etiq{font-size:11.5px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.revela,.entra,.bolha{opacity:1;transform:none}.splash{display:none}.passos li::before,.passos::before{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.revela,.entra,.bolha{opacity:1;transform:none}.splash{display:none}.logo-vivo path{opacity:1!important}.lv-reflexo{opacity:1!important}.passos li::before,.passos::before{transform:none}}
 </style>
 </head>
 <body>
@@ -441,7 +482,7 @@ body.pedido-aberto .zap-flutua{display:none}
   <div class="centro">
     <div class="brilho"></div>
     <svg class="anel" viewBox="0 0 340 340"><circle cx="170" cy="170" r="160"/></svg>
-    <img src="marca/marca-branca.png" alt="">
+    <img src="marca/logo-branco.svg" alt="">
   </div>
 </div>
 
@@ -449,7 +490,7 @@ body.pedido-aberto .zap-flutua{display:none}
 
 <header class="topo" id="topo">
   <div class="miolo">
-    <a class="marca" href="#inicio"><img src="marca/marca-azul.png" alt="Lojas Novacasa – Móveis & Eletro" width="410" height="108"></a>
+    <a class="marca" href="#inicio"><img src="marca/logo-azul.svg" alt="Lojas Novacasa – Móveis & Eletro" width="618" height="165"></a>
     <div class="busca busca-topo" data-busca></div>
     <nav aria-label="Seções">
       <a href="#ofertas">Ofertas</a>
@@ -469,7 +510,7 @@ body.pedido-aberto .zap-flutua{display:none}
   <div class="fundo-hero" aria-hidden="true"><div class="flutuantes" id="flutuantes"></div>
   <div class="onda"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 60C240 100 480 100 720 70S1200 20 1440 50V100H0z" fill="#fff"/></svg></div></div>
   <div class="miolo">
-    <img class="logo-hero entra" style="animation-delay:.05s" src="marca/marca-branca.png" alt="Lojas Novacasa – Móveis & Eletro" width="410" height="108">
+    <div class="logo-vivo" id="logoVivo" role="img" aria-label="Lojas Novacasa – Móveis & Eletro"><div class="lv-inclina"><div class="lv-boia" id="lvBoia"><span class="lv-brilho"></span></div><div class="lv-reflexo" aria-hidden="true"><img src="marca/logo-branco.svg" alt=""></div></div></div>
     <h1 class="entra" style="animation-delay:.15s">Tudo para a sua casa em até 24x sem entrada</h1>
     <p class="lead entra" style="animation-delay:.25s">Móveis, eletrodomésticos e celulares com entrega e montagem, em cinco lojas perto de você.</p>
     <div class="busca entra" style="animation-delay:.35s" data-busca data-grande></div>
@@ -489,7 +530,7 @@ body.pedido-aberto .zap-flutua{display:none}
 <section class="ofertas faixa" id="ofertas">
   <div class="miolo">
     <div class="cab revela">
-      <div><h2 class="titulo">Ofertas da semana</h2><p class="sub">Preços especiais até domingo ou enquanto durar o estoque.</p></div>
+      <div><h2 class="titulo festival"><span>Festival</span> <span>de ofertas</span></h2><p class="sub">Preços especiais até domingo ou enquanto durar o estoque, com entrega grátis.</p></div>
       <div class="relogio" id="relogio" aria-label="Tempo até o fim das ofertas"></div>
     </div>
     <div class="trilho-wrap revela d1">
@@ -583,14 +624,14 @@ body.pedido-aberto .zap-flutua{display:none}
 <footer>
   <div class="miolo">
     <div>
-      <img class="logo-rodape" src="marca/marca-branca.png" alt="Lojas Novacasa – Móveis & Eletro" width="410" height="108">
+      <img class="logo-rodape" src="marca/logo-branco.svg" alt="Lojas Novacasa – Móveis & Eletro" width="618" height="165">
       <p style="margin:0;max-width:34ch">Móveis, eletrodomésticos e celulares em até 24x sem entrada no crediário.</p>
       <div class="pags"><span>Crediário próprio</span><span>Cartão em 10x</span><span>Pix</span><span>Dinheiro</span></div>
     </div>
     <div><h4>Produtos</h4><ul id="rodapeCats"></ul></div>
     <div><h4>Lojas</h4><ul id="rodapeCid"></ul></div>
     <div><h4>Atendimento</h4><ul>
-      <li><a class="link-zap" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a class="link-zap" href="#" target="_blank" rel="noopener">Central de atendimento<br><span style="color:#c7c5f2" id="telCentral"></span></a></li>
       <li><a href="https://linktr.ee/lojasnovacasa" target="_blank" rel="noopener">linktr.ee/lojasnovacasa</a></li>
       <li><a href="#duvidas">Dúvidas frequentes</a></li>
       <li><a href="admin.html">Painel do lojista</a></li>
@@ -628,15 +669,18 @@ body.pedido-aberto .zap-flutua{display:none}
 
 <script src="desenhos.js"></script>
 <script src="dados.js"></script>
+<script src="marca/logo.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const fmt = v => (+v).toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+const fmtSup = v => { const [i, c] = (+v).toFixed(2).split("."); return `<span class="rs">R$</span>${(+i).toLocaleString("pt-BR")}<sup>,${c}</sup>`; };
 const guardar = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
 const ler = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e) { return d; } };
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const zapUrl = txt => `https://wa.me/${LOJA.whatsapp}` + (txt ? `?text=${encodeURIComponent(txt)}` : "");
+const zapUrl = (txt, num) => `https://wa.me/${num || LOJA.whatsapp}` + (txt ? `?text=${encodeURIComponent(txt)}` : "");
+const zapCid = c => (c && c.whatsapp) || LOJA.whatsapp; // cidade sem número usa a central
 const P = LOJA.produtos;
 const porId = Object.fromEntries(P.map(p => [p.id, p]));
 const nCartao = v => Math.max(1, Math.min(LOJA.parcelasCartao, Math.floor(v / LOJA.parcelaMinima)));
@@ -656,6 +700,7 @@ const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 $$(".link-zap").forEach(a => a.href = zapUrl(`Olá, ${LOJA.nome}! Vim pelo site.`));
 $("#ano").textContent = new Date().getFullYear();
+$("#telCentral").textContent = LOJA.telefoneCentral || "";
 
 /* ---------- abertura animada (uma vez por visita) ---------- */
 {
@@ -669,6 +714,38 @@ $("#ano").textContent = new Date().getFullYear();
     try { sessionStorage.setItem("novacasa-splash","1"); } catch(e) {}
     // a abertura do site começa quando a cortina sobe
     $$(".hero .entra, .bolha").forEach(el => el.style.animationDelay = (parseFloat(el.style.animationDelay)||0) + 2.05 + "s");
+    document.documentElement.style.setProperty("--atraso", "2.05s");
+  }
+}
+
+/* ---------- logo vivo ---------- */
+{
+  const lv = $("#logoVivo"), boia = $("#lvBoia"), inc = lv.querySelector(".lv-inclina");
+  boia.insertAdjacentHTML("afterbegin", logoSVG());
+  const atraso = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--atraso")) || 0;
+  // depois que as letras montam, libera o pulo de cada letra ao passar o mouse
+  setTimeout(() => lv.classList.add("pronto"), calmo ? 0 : (atraso + 2.1) * 1000);
+  const cores = ["#fff", "#5ee7ff", "#2be05a", "#ffe45c"];
+  lv.addEventListener("click", e => {
+    if (calmo || !lv.classList.contains("pronto")) return;
+    lv.classList.remove("pulo"); void lv.offsetWidth; lv.classList.add("pulo");
+    setTimeout(() => lv.classList.remove("pulo"), 1300);
+    const r = lv.getBoundingClientRect(), x0 = e.clientX - r.left, y0 = e.clientY - r.top;
+    for (let i = 0; i < 26; i++) {
+      const f = document.createElement("span"), a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110, t = 5 + Math.random() * 7;
+      f.className = "faisca"; f.style.cssText = `--x:${x0}px;--y:${y0}px;--t:${t}px;--c:${cores[i % 4]};margin:-${t/2}px 0 0 -${t/2}px`;
+      lv.appendChild(f);
+      f.animate([{ transform:"translate(0,0) scale(1)", opacity:1 }, { transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d + 30}px) scale(.2)`, opacity:0 }],
+        { duration: 700 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => f.remove();
+    }
+  });
+  if (!calmo && matchMedia("(hover:hover)").matches) {
+    const hero = $(".hero");
+    hero.addEventListener("mousemove", e => {
+      const r = lv.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width/2)) / innerWidth, dy = (e.clientY - (r.top + r.height/2)) / innerHeight;
+      inc.style.setProperty("--ry", (dx * 16).toFixed(2) + "deg"); inc.style.setProperty("--rx", (-dy * 14).toFixed(2) + "deg");
+    });
+    hero.addEventListener("mouseleave", () => { inc.style.setProperty("--ry", "0deg"); inc.style.setProperty("--rx", "0deg"); });
   }
 }
 
@@ -722,13 +799,13 @@ const rotDisp = { poucas:"Últimas unidades", nao:"Sem estoque" };
 const cartao = p => { const n = nCartao(p.preco), esg = p.disponibilidade==="nao";
   return `<article class="produto${esg?" esgotado":""}" id="p-${esc(p.id)}">
     <button class="foto" type="button" data-abrir="${esc(p.id)}" aria-label="Ver detalhes de ${esc(p.nome)}">${imgProduto(p)}
-      <span class="etiquetas">${emOferta(p)?`<span class="etiq desc">-${descPct(p)}%</span>`:""}${rotDisp[p.disponibilidade]?`<span class="etiq ${p.disponibilidade}">${rotDisp[p.disponibilidade]}</span>`:""}</span>
+      <span class="etiquetas">${emOferta(p)?`<span class="etiq desc">-${descPct(p)}%</span>`:""}${p.entregaGratis&&!esg?`<span class="etiq frete">Entrega grátis</span>`:""}${rotDisp[p.disponibilidade]?`<span class="etiq ${p.disponibilidade}">${rotDisp[p.disponibilidade]}</span>`:""}</span>
       <span class="ver">Ver detalhes</span></button>
     <div class="corpo">
       <span class="cat-nome">${esc(p.categoria)}</span>
       <h3>${esc(p.nome)}</h3>
       <p class="det">${esc(p.detalhe)}</p>
-      <div class="preco">${emOferta(p)?`<div class="de">${fmt(p.de)}</div>`:""}<div class="vista">${fmt(p.preco)}<small>à vista</small></div>${n>1?`<div class="parc">ou ${n}x de ${fmt(p.preco/n)} sem juros</div>`:""}</div>
+      <div class="preco">${emOferta(p)?`<div class="de">${fmt(p.de)}</div>`:""}<div class="vista">${fmtSup(p.preco)}<small>à vista</small></div>${n>1?`<div class="parc">ou ${n}x de ${fmt(p.preco/n)} sem juros</div>`:""}</div>
       <div class="acoes">${esg ? `<a class="botao linha" target="_blank" rel="noopener" href="${zapUrl(`Olá, ${LOJA.nome}! Quando chega de novo: ${p.nome}?`)}">Avise-me quando chegar</a>`
         : `<button class="botao" type="button" data-add="${esc(p.id)}">Adicionar ao pedido</button>`}</div>
     </div></article>`; };
@@ -835,7 +912,7 @@ function abrirProduto(id){
       ${esg ? "" : `<div class="escolha">${p.voltagem?`<div class="volts" role="group" aria-label="Voltagem">${["110 V","220 V"].map(v=>`<button type="button" data-volt="${v}" aria-pressed="${v===voltSel}">${v}</button>`).join("")}</div>`:""}
         <div class="qtd"><button type="button" data-q="-1" aria-label="Diminuir">−</button><span id="qtdSel">1</span><button type="button" data-q="1" aria-label="Aumentar">+</button></div></div>`}
       <div class="acoes-j">${esg ? `<a class="botao linha" style="grid-column:1/-1" target="_blank" rel="noopener" href="${zapUrl(`Olá, ${LOJA.nome}! Quando chega de novo: ${p.nome}?`)}">Avise-me quando chegar</a>`
-        : `<button class="botao" type="button" data-addj="${esc(p.id)}">Adicionar ao pedido</button><a class="botao zap" target="_blank" rel="noopener" href="${zapUrl(`Olá, ${LOJA.nome}! Tenho interesse em: ${p.nome} (${fmt(p.preco)}).`)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Perguntar</a>`}</div>
+        : `<button class="botao" type="button" data-addj="${esc(p.id)}">Adicionar ao pedido</button><a class="botao zap" target="_blank" rel="noopener" href="${zapUrl(`Olá, ${LOJA.nome}! Tenho interesse em: ${p.nome} (${fmt(p.preco)}).`, zapCid(LOJA.cidades.find(x => x.id === cidade)))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Perguntar</a>`}</div>
       <ul class="garantias"><li>${ok}Produto novo, com nota fiscal e garantia do fabricante</li><li>${ok}Entrega e montagem combinadas com a loja</li><li>${ok}Nada é cobrado pelo site</li></ul>
     </div>`;
   $("#janelaFundo").classList.add("on"); document.body.classList.add("travado");
@@ -941,8 +1018,8 @@ function mostrarCidade(id, animar){
   $$("#mapa .pino").forEach(g => g.classList.toggle("ativo", g.dataset.cid === id));
   $$("#listaCid button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cid === id));
   const f = $("#ficha");
-  f.innerHTML = `<h3>${esc(c.nome)}</h3><dl><div><dt>Endereço</dt><dd>${esc(c.endereco)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${LOJA.nome} ${c.nome} RJ`)}" target="_blank" rel="noopener">ver no mapa</a></dd></div><div><dt>Horário</dt><dd>${esc(c.horario)}</dd></div></dl>
-    <a class="botao zap" href="${zapUrl(`Olá, ${LOJA.nome} de ${c.nome}! Vim pelo site.`)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Falar com a loja de ${esc(c.nome)}</a>`;
+  f.innerHTML = `<h3>${esc(c.nome)}</h3><dl><div><dt>Endereço</dt><dd>${esc(c.endereco)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${LOJA.nome} ${c.nome} RJ`)}" target="_blank" rel="noopener">ver no mapa</a></dd></div><div><dt>Horário</dt><dd>${esc(c.horario)}</dd></div><div><dt>WhatsApp</dt><dd>${c.telefone ? esc(c.telefone) : `Pela central de atendimento, ${esc(LOJA.telefoneCentral||"")}`}</dd></div></dl>
+    <a class="botao zap" href="${zapUrl(`Olá, ${LOJA.nome} de ${c.nome}! Vim pelo site.`, zapCid(c))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Falar com a loja de ${esc(c.nome)}</a>`;
   if (animar && !calmo) { f.classList.remove("troca"); void f.offsetWidth; f.classList.add("troca"); }
   $("#cliCidade").value = id;
 }
@@ -1000,7 +1077,7 @@ function atualizarEnvio(){
   const linhas = pedido.map(i => { const p = porId[i.id]; return `• ${i.qtd}x ${p.nome}${i.volt ? ` (${i.volt})` : ""} – ${fmt(p.preco*i.qtd)}`; });
   const txt = [`Olá, ${LOJA.nome} de ${c.nome}! Quero fazer um pedido pelo site:`, "", ...linhas, "", `Total à vista: ${fmt(total)}`, `Pagamento: ${pag}`, nome && `Nome: ${nome}`, "", "Podem confirmar o estoque e a entrega?"]
     .filter(l => l !== false && l !== undefined).join("\n").replace(/\n{3,}/g, "\n\n");
-  const a = $("#enviar"); a.href = zapUrl(txt); a.setAttribute("aria-disabled", pedido.length ? "false" : "true");
+  const a = $("#enviar"); a.href = zapUrl(txt, zapCid(c)); a.setAttribute("aria-disabled", pedido.length ? "false" : "true");
 }
 $("#itens").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; const i = pedido[+b.dataset.k]; i.qtd += +b.dataset.d; if (i.qtd <= 0) pedido.splice(+b.dataset.k, 1); salvar(); });
 $("#cliPag").innerHTML = LOJA.pagamentos.map(p => `<option>${esc(p)}</option>`).join("");

@@ -11,13 +11,14 @@ produtos e ofertas. Na demonstração, as mudanças ficam salvas só no navegado
 
 **Demonstração:** https://pedrosilvamalheiros.github.io/lojas_nova_casa/
 
-Produtos, preços, ofertas, endereços, horários e o número de WhatsApp são de exemplo.
+O WhatsApp de cada loja e as ofertas do Instagram são reais. Endereços, horários e os demais produtos e preços ainda são de exemplo.
 
 ## Como adaptar
 
 - `dados.js`: WhatsApp, condições de pagamento, cidades, produtos (com preço antigo
   para ofertas), combos por ambiente e dúvidas frequentes.
 - `desenhos.js`: ilustrações usadas quando o produto não tem foto.
+- `marca/`: logo em vetor (`logo-azul.svg`, `logo-branco.svg`) e `logo.js`, que monta o logo animado do topo da página.
 
 ## Licença
 

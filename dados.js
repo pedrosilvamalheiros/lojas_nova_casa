@@ -4,15 +4,17 @@
    Painel do lojista (admin.html). Este arquivo guarda os
    dados de exemplo que aparecem quando nada foi alterado.
 
-   Nome, cidades e condições são reais. WhatsApp, endereços,
-   horários, produtos e preços ainda são de EXEMPLO.
+   Nome, cidades, condições, WhatsApp das lojas e as ofertas
+   do Instagram são reais. Endereços, horários e os demais
+   produtos e preços ainda são de EXEMPLO.
    ========================================================= */
 const LOJA = {
   nome: "Lojas Novacasa",
-  whatsapp: "5524955550145",     // só números, com DDI e DDD (EXEMPLO)
+  whatsapp: "5524998566595",     // central de atendimento ao cliente (só números, com DDI e DDD)
+  telefoneCentral: "(24) 99856-6595",
   parcelasCartao: 10,            // sem juros no cartão
   parcelasCrediario: 24,         // no crediário, sem entrada
-  parcelaMinima: 30,             // valor mínimo de cada parcela no cartão
+  parcelaMinima: 50,             // valor mínimo de cada parcela no cartão
   fimOfertas: "domingo",         // a contagem das ofertas termina no domingo, 23h59
   pagamentos: ["Crediário em até 24x sem entrada", "Cartão de crédito em até 10x sem juros", "Pix ou dinheiro (à vista)", "Cartão de débito"],
 
@@ -25,12 +27,13 @@ const LOJA = {
   ],
 
   // x, y: posição no mapa ilustrado (0 a 600 / 0 a 440)
+  // whatsapp vazio: os pedidos dessa cidade vão para a central de atendimento
   cidades: [
-    { id:"paraiba",   nome:"Paraíba do Sul",  x:470, y:150, endereco:"Rua exemplo, 100 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
-    { id:"rioflores", nome:"Rio das Flores",  x:250, y:120, endereco:"Rua exemplo, 200 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
-    { id:"vassouras", nome:"Vassouras",       x:150, y:300, endereco:"Rua exemplo, 300 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
-    { id:"paty",      nome:"Paty do Alferes", x:380, y:320, endereco:"Rua exemplo, 400 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
-    { id:"miguel",    nome:"Miguel Pereira",  x:270, y:390, endereco:"Rua exemplo, 500 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" }
+    { id:"paraiba",   nome:"Paraíba do Sul",  x:470, y:150, whatsapp:"5524998586721", telefone:"(24) 99858-6721", endereco:"Rua exemplo, 100 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
+    { id:"rioflores", nome:"Rio das Flores",  x:250, y:120, whatsapp:"5524999178602", telefone:"(24) 99917-8602", endereco:"Rua exemplo, 200 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
+    { id:"vassouras", nome:"Vassouras",       x:150, y:300, whatsapp:"5524999011950", telefone:"(24) 99901-1950", endereco:"Rua exemplo, 300 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
+    { id:"paty",      nome:"Paty do Alferes", x:380, y:320, whatsapp:"5524999172356", telefone:"(24) 99917-2356", endereco:"Rua exemplo, 400 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" },
+    { id:"miguel",    nome:"Miguel Pereira",  x:270, y:390, whatsapp:"", telefone:"", endereco:"Rua exemplo, 500 – Centro", horario:"Seg. a sex. 8h às 18h, sáb. 8h às 13h" }
   ],
 
   /* PRODUTOS
@@ -38,22 +41,23 @@ const LOJA = {
      disponibilidade: "sim" | "poucas" | "nao". voltagem: true mostra 110 V / 220 V.
      foto: caminho ou endereço de uma foto; vazio usa o desenho. */
   produtos: [
-    { id:"geladeira", nome:"Geladeira frost free duplex 375 L", detalhe:"Branca · classe A · 2 portas", categoria:"Eletrodomésticos", preco:3299, de:3799, disponibilidade:"sim", voltagem:true, desenho:"geladeira", foto:"" },
-    { id:"sofa", nome:"Sofá retrátil e reclinável 3 lugares", detalhe:"2,10 m · suede cinza", categoria:"Sala", preco:1899, de:2299, disponibilidade:"sim", desenho:"sofa", foto:"" },
-    { id:"celular1", nome:"Smartphone 6,7\" 256 GB", detalhe:"Câmera tripla · 8 GB de RAM", categoria:"Celulares", preco:1899, de:2199, disponibilidade:"sim", desenho:"celular", foto:"" },
-    { id:"tv", nome:"Smart TV 50\" 4K", detalhe:"Wi-Fi · 3 entradas HDMI", categoria:"Eletrodomésticos", preco:2399, de:2699, disponibilidade:"sim", desenho:"tv", foto:"" },
-    { id:"cama", nome:"Cama box casal com colchão", detalhe:"1,38 × 1,88 m · molas ensacadas", categoria:"Quarto", preco:1590, de:0, disponibilidade:"sim", desenho:"cama", foto:"" },
-    { id:"guardaroupa", nome:"Guarda-roupa casal 6 portas", detalhe:"Com espelho · 2,30 m de largura", categoria:"Quarto", preco:1349, de:1599, disponibilidade:"sim", desenho:"guardaroupa", foto:"" },
+    { id:"geladeira", nome:"Geladeira frost free duplex 375 L", detalhe:"Branca · classe A · 2 portas", categoria:"Eletrodomésticos", preco:3299, de:0, disponibilidade:"sim", voltagem:true, desenho:"geladeira", foto:"" },
+    { id:"sofa", nome:"Sofá retrátil e reclinável 3 lugares", detalhe:"2,10 m · suede cinza", categoria:"Sala", preco:1899, de:0, disponibilidade:"sim", desenho:"sofa", foto:"" },
+    { id:"celular1", nome:"Smartphone 6,7\" 256 GB", detalhe:"Câmera tripla · 8 GB de RAM", categoria:"Celulares", preco:1899, de:0, disponibilidade:"sim", desenho:"celular", foto:"" },
+    { id:"tv", nome:"Smart TV 50\" 4K", detalhe:"Wi-Fi · 3 entradas HDMI", categoria:"Eletrodomésticos", preco:2399, de:0, disponibilidade:"sim", desenho:"tv", foto:"" },
+    { id:"cama", nome:"Cama box casal conjugado Dream Ortobom", detalhe:"Box conjugado com colchão · Ortobom", categoria:"Quarto", preco:799, de:949, disponibilidade:"sim", entregaGratis:true, desenho:"cama", foto:"" },
+    { id:"guardaroupa", nome:"Roupeiro Panamá 2 portas com espelho", detalhe:"2 portas · espelho na porta", categoria:"Quarto", preco:1299, de:1649, disponibilidade:"sim", entregaGratis:true, desenho:"guardaroupa", foto:"" },
     { id:"fogao", nome:"Fogão 4 bocas com acendimento automático", detalhe:"Forno de 62 L · inox", categoria:"Cozinha", preco:1149, de:0, disponibilidade:"sim", desenho:"fogao", foto:"" },
     { id:"poltrona", nome:"Poltrona decorativa", detalhe:"Linho azul · pés de madeira", categoria:"Sala", preco:599, de:0, disponibilidade:"poucas", desenho:"poltrona", foto:"" },
     { id:"celular2", nome:"Smartphone 6,6\" 128 GB", detalhe:"Bateria de 5000 mAh · 4 GB de RAM", categoria:"Celulares", preco:1199, de:0, disponibilidade:"sim", desenho:"celular2", foto:"" },
-    { id:"lavadora", nome:"Máquina de lavar 13 kg", detalhe:"12 programas · branca", categoria:"Eletrodomésticos", preco:2149, de:2399, disponibilidade:"sim", voltagem:true, desenho:"lavadora", foto:"" },
+    { id:"lavadora", nome:"Máquina de lavar 13 kg", detalhe:"12 programas · branca", categoria:"Eletrodomésticos", preco:2149, de:0, disponibilidade:"sim", voltagem:true, desenho:"lavadora", foto:"" },
     { id:"rack", nome:"Rack com painel para TV até 55\"", detalhe:"1,80 m · freijó com off-white", categoria:"Sala", preco:649, de:0, disponibilidade:"sim", desenho:"rack", foto:"" },
-    { id:"comoda", nome:"Cômoda 5 gavetas", detalhe:"Branca · corrediças metálicas", categoria:"Quarto", preco:489, de:0, disponibilidade:"sim", desenho:"comoda", foto:"" },
-    { id:"armario", nome:"Cozinha compacta 4 peças", detalhe:"Aéreo, balcão e paneleiro", categoria:"Cozinha", preco:1099, de:0, disponibilidade:"poucas", desenho:"armario", foto:"" },
+    { id:"comoda", nome:"Cômoda Califórnia", detalhe:"Gavetas amplas · linha Califórnia", categoria:"Quarto", preco:999, de:1299, disponibilidade:"sim", entregaGratis:true, desenho:"comoda", foto:"" },
+    { id:"armario", nome:"Cozinha Itatiaia Rose", detalhe:"Cozinha de aço Itatiaia · cor rosé", categoria:"Cozinha", preco:1599, de:1899, disponibilidade:"sim", entregaGratis:true, desenho:"armario", foto:"" },
     { id:"mesa", nome:"Mesa de jantar com 4 cadeiras", detalhe:"Tampo de vidro · 1,20 m", categoria:"Cozinha", preco:1199, de:0, disponibilidade:"sim", desenho:"mesa", foto:"" },
     { id:"microondas", nome:"Micro-ondas 30 L", detalhe:"Função descongelar · espelhado", categoria:"Eletrodomésticos", preco:699, de:0, disponibilidade:"sim", voltagem:true, desenho:"microondas", foto:"" },
-    { id:"colchao", nome:"Colchão de espuma D33 solteiro", detalhe:"0,88 × 1,88 m · 17 cm", categoria:"Quarto", preco:429, de:0, disponibilidade:"nao", desenho:"colchao", foto:"" },
+    { id:"colchao", nome:"Colchão solteiro D33 Portobel", detalhe:"Espuma densidade 33 · Portobel", categoria:"Quarto", preco:399, de:499, disponibilidade:"sim", entregaGratis:true, desenho:"colchao", foto:"" },
+    { id:"colchao2", nome:"Colchão solteiro D20 Umaflex", detalhe:"Espuma densidade 20 · Umaflex", categoria:"Quarto", preco:269, de:499, disponibilidade:"sim", entregaGratis:true, desenho:"colchao", foto:"" },
     { id:"celular3", nome:"Smartphone 6,5\" 64 GB", detalhe:"Tela grande · bom custo-benefício", categoria:"Celulares", preco:799, de:0, disponibilidade:"sim", desenho:"celular3", foto:"" },
     { id:"fone", nome:"Fone de ouvido sem fio", detalhe:"Bluetooth · estojo carregador", categoria:"Celulares", preco:149, de:0, disponibilidade:"sim", desenho:"fone", foto:"" },
     { id:"ventilador", nome:"Ventilador de coluna 40 cm", detalhe:"6 pás · 3 velocidades", categoria:"Eletrodomésticos", preco:229, de:0, disponibilidade:"sim", voltagem:true, desenho:"ventilador", foto:"" }
@@ -79,6 +83,6 @@ const LOJA = {
 /* Alterações feitas no Painel do lojista (ficam salvas neste navegador na demonstração) */
 LOJA.produtosExemplo = LOJA.produtos;
 try {
-  const salvos = JSON.parse(localStorage.getItem("novacasa-produtos"));
+  const salvos = JSON.parse(localStorage.getItem("novacasa-produtos-v2"));
   if (Array.isArray(salvos) && salvos.length) LOJA.produtos = salvos;
 } catch (e) {}
