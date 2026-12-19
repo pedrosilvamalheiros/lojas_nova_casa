@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do lojista – Lojas Novacasa</title>
+<meta name="claude:search" content="Painel do lojista da Lojas Novacasa, em azul e branco: lista de produtos com foto, preço, oferta e estoque, onde o dono adiciona, edita e remove produtos, coloca ou tira ofertas e envia fotos, e vê as mudanças no site. Também conhecido como painel administrativo, gerenciador de catálogo.">
+<link rel="icon" href="marca/circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#1200c8;--azul2:#2a1cf0;--noite:#07005a;--gelo:#f3f4ff;--gelo2:#e6e8ff;--tinta:#0d0d2b;--mudo:#5b5d7e;--linha:#e2e4f3;--verde:#13a35c;--verde2:#0e874b;--alerta:#c0262d;--sombra:0 1px 2px rgb(13 13 43/.06),0 8px 24px rgb(18 0 200/.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--gelo);color:var(--tinta);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Nunito,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #4b3ff6;outline-offset:2px}
+.topo{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:10}
+.topo .miolo{display:flex;align-items:center;gap:16px;min-height:72px}
+.topo img{height:38px;width:auto}
+.topo .tit{font:800 17px Nunito,sans-serif;color:var(--mudo);padding-left:16px;border-left:1px solid var(--linha)}
+.topo .esp{margin-left:auto}
+.miolo{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--azul);background:var(--azul);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.botao:hover{background:var(--azul2)}
+.botao.linha{background:#fff;color:var(--azul);border-color:var(--linha)}
+.botao.linha:hover{border-color:var(--azul)}
+.botao.perigo{background:#fff;color:var(--alerta);border-color:#f2c9cb}
+.botao.perigo.conf{background:var(--alerta);color:#fff;border-color:var(--alerta)}
+.botao svg{width:18px;height:18px}
+.aviso{background:var(--noite);color:#dcdaff;border-radius:16px;padding:14px 18px;margin:24px 0 0;font-size:14.5px;display:flex;gap:12px;align-items:flex-start}
+.aviso b{color:#fff}
+.aviso svg{width:22px;height:22px;flex:none;color:#9ff0c6;margin-top:1px}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 18px}
+.cab h1{font-size:34px;font-weight:900}
+.cab p{margin:6px 0 0;color:var(--mudo)}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.numeros div{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:var(--sombra)}
+.numeros b{display:block;font:900 30px Nunito,sans-serif;color:var(--azul)}
+.numeros span{color:var(--mudo);font-size:14px}
+.ferr{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ferr input,.ferr select{min-height:44px;border:1px solid var(--linha);border-radius:12px;padding:0 12px;background:#fff;font-size:16px}
+.ferr input{flex:1;min-width:200px}
+.lista{background:#fff;border-radius:20px;box-shadow:var(--sombra);overflow:hidden}
+.linha-p{display:grid;grid-template-columns:72px minmax(0,3fr) minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1.4fr) auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--linha)}
+.linha-p:first-child{border-top:0}
+.linha-p.cab-l{background:var(--gelo);font-size:13px;font-weight:700;color:var(--mudo);padding-top:10px;padding-bottom:10px}
+.mini{width:72px;height:56px;border-radius:12px;background:var(--gelo);display:grid;place-items:center;overflow:hidden}
+.mini svg{width:100%}.mini img{width:100%;height:100%;object-fit:cover}
+.linha-p b{display:block;font-weight:700;line-height:1.3}
+.linha-p small{color:var(--mudo);font-size:13.5px}
+.preco b{font:800 16px Nunito,sans-serif}
+.of{display:inline-block;font-size:12.5px;font-weight:700;background:var(--azul);color:#fff;border-radius:6px;padding:2px 8px;margin-top:2px}
+.linha-p select{min-height:38px;border:1px solid var(--linha);border-radius:10px;padding:0 8px;background:#fff;font-size:14px;width:100%}
+.acoes{display:flex;gap:6px}
+.acoes .botao{min-height:38px;padding:0 12px;font-size:14px}
+.vazio{padding:40px;text-align:center;color:var(--mudo)}
+@media(max-width:860px){.linha-p{grid-template-columns:64px 1fr auto}.linha-p .c-cat,.linha-p .c-est,.linha-p.cab-l{display:none}.linha-p .preco{grid-column:2}.linha-p .acoes{grid-row:1/3;grid-column:3;flex-direction:column}.numeros{grid-template-columns:1fr 1fr 1fr}.numeros b{font-size:24px}}
+
+/* formulário */
+.fundo{position:fixed;inset:0;background:rgb(7 0 90/.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:21;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+body.editando .fundo{opacity:1;pointer-events:auto}
+body.editando .gaveta{transform:none}
+.gaveta .cabeca{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linha)}
+.gaveta h2{font-size:24px;font-weight:900}
+.fechar{width:42px;height:42px;border-radius:12px;border:0;background:var(--gelo);cursor:pointer;font-size:22px;color:var(--azul)}
+form{flex:1;overflow:auto;padding:20px 22px;display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+label small{font-weight:400;color:var(--mudo)}
+form input[type=text],form input[type=number],form select{min-height:46px;border:1px solid var(--linha);border-radius:12px;padding:0 12px;background:#fff;font-size:16px;width:100%}
+form input:focus,form select:focus{border-color:var(--azul);outline:none;box-shadow:0 0 0 4px rgb(18 0 200/.1)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foto-area{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center}
+.foto-prev{aspect-ratio:4/3;border-radius:14px;background:var(--gelo);display:grid;place-items:center;overflow:hidden;border:1px dashed var(--gelo2)}
+.foto-prev svg{width:100%}.foto-prev img{width:100%;height:100%;object-fit:cover}
+.foto-btns{display:grid;gap:8px}
+.arquivo{position:relative;overflow:hidden}
+.arquivo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.check{display:flex;gap:10px;align-items:center;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--azul)}
+.oferta-box{background:var(--gelo);border-radius:14px;padding:14px;display:grid;gap:10px}
+.oferta-box .res{font-size:14px;color:var(--mudo)}
+.oferta-box .res b{color:var(--azul)}
+.rodape-form{border-top:1px solid var(--linha);padding:14px 22px;display:flex;gap:10px;justify-content:flex-end}
+.erro{color:var(--alerta);font-size:14px;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;transition:transform .4s cubic-bezier(.34,1.56,.64,1);z-index:30;display:flex;gap:10px;align-items:center}
+.toast.on{transform:translate(-50%,0)}
+.toast a{color:#9ff0c6}
+.final{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:22px 0 48px;color:var(--mudo);font-size:14px}
+</style>
+</head>
+<body>
+<header class="topo"><div class="miolo">
+  <img src="marca/marca-azul.png" alt="Lojas Novacasa" width="410" height="108">
+  <span class="tit">Painel do lojista</span>
+  <a class="botao linha esp" href="index.html">Ver o site</a>
+</div></header>
+
+<main class="miolo">
+  <div class="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+    <span><b>Demonstração do painel.</b> As mudanças feitas aqui aparecem no site na hora, mas ficam guardadas só neste navegador. Na versão final, o painel terá login com senha e salvará para todos os clientes.</span></div>
+
+  <div class="cab">
+    <div><h1>Produtos</h1><p>Adicione, edite ou remova produtos. Para colocar em oferta, preencha o preço antigo.</p></div>
+    <button class="botao" type="button" id="novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo produto</button>
+  </div>
+
+  <div class="numeros" id="numeros"></div>
+  <div class="ferr">
+    <input type="search" id="filtroTexto" placeholder="Buscar produto" aria-label="Buscar produto">
+    <select id="filtroCat" aria-label="Filtrar por categoria"></select>
+    <select id="filtroTipo" aria-label="Filtrar">
+      <option value="">Todos</option><option value="oferta">Só ofertas</option><option value="nao">Sem estoque</option>
+    </select>
+  </div>
+  <div class="lista" id="lista"></div>
+
+  <div class="final">
+    <span>Os dados de exemplo continuam no arquivo dados.js.</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="botao linha" type="button" id="copiar">Copiar dados</button>
+      <button class="botao perigo" type="button" id="restaurar">Restaurar exemplo</button>
+    </div>
+  </div>
+</main>
+
+<div class="fundo" id="fundo"></div>
+<aside class="gaveta" id="gaveta" aria-hidden="true" aria-labelledby="gTit">
+  <div class="cabeca"><h2 id="gTit">Novo produto</h2><button class="fechar" type="button" id="fechar" aria-label="Fechar">×</button></div>
+  <form id="form" novalidate>
+    <label>Nome do produto<input type="text" id="fNome" required placeholder="Ex.: Sofá 3 lugares retrátil"></label>
+    <label>Detalhes <small>(medidas, cor, material)</small><input type="text" id="fDetalhe" placeholder="Ex.: 2,10 m · suede cinza"></label>
+    <div class="duas">
+      <label>Categoria<select id="fCat"></select></label>
+      <label>Estoque<select id="fDisp"><option value="sim">Disponível</option><option value="poucas">Últimas unidades</option><option value="nao">Sem estoque</option></select></label>
+    </div>
+    <label>Preço à vista (R$)<input type="number" id="fPreco" min="1" step="0.01" inputmode="decimal" required placeholder="1899"></label>
+    <div class="oferta-box">
+      <label class="check"><input type="checkbox" id="fOferta">Colocar em oferta</label>
+      <label id="boxDe" hidden>Preço antigo (R$) <small>aparece riscado no site</small><input type="number" id="fDe" min="1" step="0.01" inputmode="decimal" placeholder="2299"></label>
+      <div class="res" id="resOferta"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="fVolt">Tem opção de voltagem (110 V / 220 V)</label>
+    <div>
+      <div style="font-weight:600;font-size:14.5px;margin-bottom:6px">Foto</div>
+      <div class="foto-area">
+        <div class="foto-prev" id="fotoPrev"></div>
+        <div class="foto-btns">
+          <span class="botao linha arquivo">Enviar foto<input type="file" id="fFoto" accept="image/*" aria-label="Enviar foto"></span>
+          <button class="botao linha" type="button" id="tirarFoto" hidden>Tirar foto</button>
+          <label>Ou use um desenho<select id="fDesenho"></select></label>
+        </div>
+      </div>
+    </div>
+    <p class="erro" id="erro"></p>
+  </form>
+  <div class="rodape-form"><button class="botao linha" type="button" id="cancelar">Cancelar</button><button class="botao" type="submit" form="form">Salvar produto</button></div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="desenhos.js"></script>
+<script src="dados.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const fmt = v => (+v).toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+const NOMES_DESENHOS = { sofa:"Sofá", poltrona:"Poltrona", rack:"Rack", tv:"TV", geladeira:"Geladeira", fogao:"Fogão", lavadora:"Máquina de lavar", microondas:"Micro-ondas", ventilador:"Ventilador", cama:"Cama", colchao:"Colchão", guardaroupa:"Guarda-roupa", comoda:"Cômoda", mesa:"Mesa", armario:"Armário de cozinha", celular:"Celular (azul)", celular2:"Celular (verde)", celular3:"Celular (prata)", fone:"Fone de ouvido" };
+let produtos = LOJA.produtos.map(p => ({ ...p }));
+let editando = null, fotoNova = "", removendo = null;
+
+const salvar = () => { try { localStorage.setItem("novacasa-produtos", JSON.stringify(produtos)); return true; } catch(e) { aviso("Não foi possível salvar: a foto é grande demais. Tente uma foto menor."); return false; } };
+const aviso = (t, link) => { const el = $("#toast"); el.innerHTML = esc(t) + (link ? ` <a href="index.html">Ver no site</a>` : ""); el.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove("on"), 3200); };
+const emOferta = p => +p.de > +p.preco;
+
+$("#filtroCat").innerHTML = `<option value="">Todas as categorias</option>` + LOJA.categorias.map(c => `<option>${esc(c.nome)}</option>`).join("");
+$("#fCat").innerHTML = LOJA.categorias.map(c => `<option>${esc(c.nome)}</option>`).join("");
+$("#fDesenho").innerHTML = DESENHOS.map(k => `<option value="${k}">${esc(NOMES_DESENHOS[k] || k)}</option>`).join("");
+
+function desenhar(){
+  $("#numeros").innerHTML = `<div><b>${produtos.length}</b><span>produtos</span></div><div><b>${produtos.filter(emOferta).length}</b><span>em oferta</span></div><div><b>${produtos.filter(p=>p.disponibilidade==="nao").length}</b><span>sem estoque</span></div>`;
+  const t = $("#filtroTexto").value.trim().toLowerCase(), c = $("#filtroCat").value, tipo = $("#filtroTipo").value;
+  const l = produtos.filter(p => (!t || p.nome.toLowerCase().includes(t)) && (!c || p.categoria === c) && (!tipo || (tipo==="oferta" ? emOferta(p) : p.disponibilidade==="nao")));
+  $("#lista").innerHTML = `<div class="linha-p cab-l"><span></span><span>Produto</span><span>Categoria</span><span>Preço</span><span>Estoque</span><span>Ações</span></div>` +
+    (l.length ? l.map(p => `<div class="linha-p">
+      <span class="mini">${imgProduto(p)}</span>
+      <span><b>${esc(p.nome)}</b><small>${esc(p.detalhe)}</small></span>
+      <span class="c-cat"><small>${esc(p.categoria)}</small></span>
+      <span class="preco"><b>${fmt(p.preco)}</b>${emOferta(p) ? `<br><span class="of">oferta · de ${fmt(p.de)}</span>` : ""}</span>
+      <span class="c-est"><select data-est="${esc(p.id)}" aria-label="Estoque de ${esc(p.nome)}">${[["sim","Disponível"],["poucas","Últimas unidades"],["nao","Sem estoque"]].map(([v,n]) => `<option value="${v}"${p.disponibilidade===v?" selected":""}>${n}</option>`).join("")}</select></span>
+      <span class="acoes"><button class="botao linha" type="button" data-editar="${esc(p.id)}">Editar</button><button class="botao perigo${removendo===p.id?" conf":""}" type="button" data-remover="${esc(p.id)}">${removendo===p.id?"Confirmar":"Remover"}</button></span>
+    </div>`).join("") : `<div class="vazio">Nenhum produto encontrado.</div>`);
+}
+["#filtroTexto","#filtroCat","#filtroTipo"].forEach(s => $(s).addEventListener("input", desenhar));
+
+$("#lista").addEventListener("change", e => { const s = e.target.closest("[data-est]"); if (!s) return; const p = produtos.find(x => x.id === s.dataset.est); p.disponibilidade = s.value; if (salvar()) { aviso("Estoque atualizado.", true); desenhar(); } });
+$("#lista").addEventListener("click", e => {
+  const ed = e.target.closest("[data-editar]"); if (ed) return abrir(produtos.find(p => p.id === ed.dataset.editar));
+  const rm = e.target.closest("[data-remover]"); if (!rm) return;
+  const id = rm.dataset.remover;
+  if (removendo !== id) { removendo = id; desenhar(); setTimeout(() => { if (removendo === id) { removendo = null; desenhar(); } }, 4000); return; }
+  const p = produtos.find(x => x.id === id); produtos = produtos.filter(x => x.id !== id); removendo = null;
+  if (salvar()) { aviso(`“${p.nome}” foi removido do site.`, true); desenhar(); }
+});
+
+/* formulário */
+const prev = () => { $("#fotoPrev").innerHTML = fotoNova ? `<img src="${esc(fotoNova)}" alt="">` : svgDesenho($("#fDesenho").value); $("#tirarFoto").hidden = !fotoNova; };
+const resOferta = () => { const on = $("#fOferta").checked, de = +$("#fDe").value, pr = +$("#fPreco").value; $("#boxDe").hidden = !on;
+  $("#resOferta").innerHTML = on && de > pr && pr > 0 ? `Vai aparecer com <b>${Math.round((1-pr/de)*100)}% de desconto</b>, de ${fmt(de)} por ${fmt(pr)}.` : on ? "O preço antigo precisa ser maior que o preço à vista." : ""; };
+function abrir(p){
+  editando = p || null; fotoNova = p?.foto || "";
+  $("#gTit").textContent = p ? "Editar produto" : "Novo produto";
+  $("#fNome").value = p?.nome || ""; $("#fDetalhe").value = p?.detalhe || ""; $("#fCat").value = p?.categoria || LOJA.categorias[0].nome;
+  $("#fDisp").value = p?.disponibilidade || "sim"; $("#fPreco").value = p?.preco || ""; $("#fOferta").checked = !!(p && emOferta(p)); $("#fDe").value = p && emOferta(p) ? p.de : "";
+  $("#fVolt").checked = !!p?.voltagem; $("#fDesenho").value = p?.desenho || (LOJA.categorias.find(c => c.nome === $("#fCat").value)?.desenho || "sofa");
+  $("#erro").textContent = ""; prev(); resOferta();
+  document.body.classList.add("editando"); $("#gaveta").setAttribute("aria-hidden","false"); setTimeout(() => $("#fNome").focus(), 50);
+}
+const fechar = () => { document.body.classList.remove("editando"); $("#gaveta").setAttribute("aria-hidden","true"); };
+$("#novo").addEventListener("click", () => abrir(null));
+$("#fechar").addEventListener("click", fechar); $("#cancelar").addEventListener("click", fechar); $("#fundo").addEventListener("click", fechar);
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+$("#fDesenho").addEventListener("change", prev);
+$("#fCat").addEventListener("change", () => { if (!fotoNova && !editando) { $("#fDesenho").value = LOJA.categorias.find(c => c.nome === $("#fCat").value)?.desenho || $("#fDesenho").value; prev(); } });
+["#fOferta","#fDe","#fPreco"].forEach(s => $(s).addEventListener("input", resOferta));
+$("#tirarFoto").addEventListener("click", () => { fotoNova = ""; $("#fFoto").value = ""; prev(); });
+$("#fFoto").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { const m = 900, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    fotoNova = c.toDataURL("image/jpeg", .82); URL.revokeObjectURL(url); prev(); };
+  img.onerror = () => { $("#erro").textContent = "Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG."; };
+  img.src = url;
+});
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = $("#fNome").value.trim(), preco = +$("#fPreco").value, de = $("#fOferta").checked ? +$("#fDe").value : 0;
+  if (!nome) return $("#erro").textContent = "Escreva o nome do produto.";
+  if (!(preco > 0)) return $("#erro").textContent = "Coloque o preço à vista.";
+  if ($("#fOferta").checked && !(de > preco)) return $("#erro").textContent = "Para colocar em oferta, o preço antigo precisa ser maior que o preço à vista.";
+  const dados = { nome, detalhe:$("#fDetalhe").value.trim(), categoria:$("#fCat").value, preco, de, disponibilidade:$("#fDisp").value, voltagem:$("#fVolt").checked, desenho:$("#fDesenho").value, foto:fotoNova };
+  if (editando) Object.assign(editando, dados);
+  else produtos.unshift({ id: "p" + Date.now().toString(36), ...dados });
+  if (salvar()) { fechar(); desenhar(); aviso(editando ? "Produto atualizado." : "Produto adicionado ao site.", true); }
+});
+
+$("#restaurar").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains("conf")) { b.classList.add("conf"); b.textContent = "Confirmar: apagar mudanças"; setTimeout(() => { b.classList.remove("conf"); b.textContent = "Restaurar exemplo"; }, 4000); return; }
+  try { localStorage.removeItem("novacasa-produtos"); } catch(err) {}
+  produtos = LOJA.produtosExemplo.map(p => ({ ...p })); b.classList.remove("conf"); b.textContent = "Restaurar exemplo"; desenhar(); aviso("Produtos de exemplo restaurados.", true);
+});
+$("#copiar").addEventListener("click", async () => {
+  const txt = JSON.stringify(produtos.map(({foto, ...p}) => ({ ...p, foto: foto && foto.startsWith("data:") ? "" : foto })), null, 2);
+  try { await navigator.clipboard.writeText(txt); aviso("Dados copiados. Cole no lugar da lista de produtos do dados.js."); } catch(err) { aviso("Não foi possível copiar neste navegador."); }
+});
+desenhar();
+}
+</script>
+</body>
+</html>

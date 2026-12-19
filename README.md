@@ -1,10 +1,13 @@
 # Lojas Novacasa – site de demonstração
 
-Protótipo do site da Lojas Novacasa – Móveis & Eletro: abertura com uma casa
-ilustrada que troca de ambiente e etiquetas de preço, ofertas da semana com
-contagem regressiva, catálogo com filtro por categoria (inclusive celulares),
-combos por ambiente, mapa das cinco lojas, dúvidas frequentes e pedido montado
-no site e enviado pelo WhatsApp da loja escolhida.
+Protótipo do site da Lojas Novacasa – Móveis & Eletro: abertura animada com o
+logo centralizado, busca com sugestões, ofertas da semana com contagem
+regressiva, catálogo por categoria com ficha do produto e parcelas, combos por
+ambiente numa casa ilustrada, mapa das cinco lojas, dúvidas frequentes e pedido
+enviado pelo WhatsApp da loja escolhida.
+
+Inclui um **Painel do lojista** (`admin.html`) para adicionar, editar e remover
+produtos e ofertas. Na demonstração, as mudanças ficam salvas só no navegador.
 
 **Demonstração:** https://pedrosilvamalheiros.github.io/lojas_nova_casa/
 
@@ -12,9 +15,9 @@ Produtos, preços, ofertas, endereços, horários e o número de WhatsApp são d
 
 ## Como adaptar
 
-Tudo o que muda por loja está no objeto `LOJA`, no início do `<script>` de `index.html`:
-WhatsApp, condições de pagamento, cidades, produtos, ofertas, combos, dúvidas e
-os ambientes da abertura.
+- `dados.js`: WhatsApp, condições de pagamento, cidades, produtos (com preço antigo
+  para ofertas), combos por ambiente e dúvidas frequentes.
+- `desenhos.js`: ilustrações usadas quando o produto não tem foto.
 
 ## Licença
 
