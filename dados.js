@@ -39,25 +39,26 @@ const LOJA = {
   /* PRODUTOS
      preco: preço à vista. de: preço antigo (preencha para o produto virar OFERTA; deixe 0 para tirar).
      disponibilidade: "sim" | "poucas" | "nao". voltagem: true mostra 110 V / 220 V.
-     foto: caminho ou endereço de uma foto; vazio usa o desenho. */
+     foto: caminho ou endereço de uma foto; vazio usa o desenho.
+     entregaGratis: true mostra o selo "Entrega grátis" no produto (confirmar com a loja antes de usar). */
   produtos: [
     { id:"geladeira", nome:"Geladeira frost free duplex 375 L", detalhe:"Branca · classe A · 2 portas", categoria:"Eletrodomésticos", preco:3299, de:0, disponibilidade:"sim", voltagem:true, desenho:"geladeira", foto:"" },
     { id:"sofa", nome:"Sofá retrátil e reclinável 3 lugares", detalhe:"2,10 m · suede cinza", categoria:"Sala", preco:1899, de:0, disponibilidade:"sim", desenho:"sofa", foto:"" },
     { id:"celular1", nome:"Smartphone 6,7\" 256 GB", detalhe:"Câmera tripla · 8 GB de RAM", categoria:"Celulares", preco:1899, de:0, disponibilidade:"sim", desenho:"celular", foto:"" },
     { id:"tv", nome:"Smart TV 50\" 4K", detalhe:"Wi-Fi · 3 entradas HDMI", categoria:"Eletrodomésticos", preco:2399, de:0, disponibilidade:"sim", desenho:"tv", foto:"" },
-    { id:"cama", nome:"Cama box casal conjugado Dream Ortobom", detalhe:"Box conjugado com colchão · Ortobom", categoria:"Quarto", preco:799, de:949, disponibilidade:"sim", entregaGratis:true, desenho:"cama", foto:"" },
-    { id:"guardaroupa", nome:"Roupeiro Panamá 2 portas com espelho", detalhe:"2 portas · espelho na porta", categoria:"Quarto", preco:1299, de:1649, disponibilidade:"sim", entregaGratis:true, desenho:"guardaroupa", foto:"" },
+    { id:"cama", nome:"Cama box casal conjugado Dream Ortobom", detalhe:"Box conjugado com colchão · Ortobom", categoria:"Quarto", preco:799, de:949, disponibilidade:"sim", desenho:"cama", foto:"" },
+    { id:"guardaroupa", nome:"Roupeiro Panamá 2 portas com espelho", detalhe:"2 portas · espelho na porta", categoria:"Quarto", preco:1299, de:1649, disponibilidade:"sim", desenho:"guardaroupa", foto:"" },
     { id:"fogao", nome:"Fogão 4 bocas com acendimento automático", detalhe:"Forno de 62 L · inox", categoria:"Cozinha", preco:1149, de:0, disponibilidade:"sim", desenho:"fogao", foto:"" },
     { id:"poltrona", nome:"Poltrona decorativa", detalhe:"Linho azul · pés de madeira", categoria:"Sala", preco:599, de:0, disponibilidade:"poucas", desenho:"poltrona", foto:"" },
     { id:"celular2", nome:"Smartphone 6,6\" 128 GB", detalhe:"Bateria de 5000 mAh · 4 GB de RAM", categoria:"Celulares", preco:1199, de:0, disponibilidade:"sim", desenho:"celular2", foto:"" },
     { id:"lavadora", nome:"Máquina de lavar 13 kg", detalhe:"12 programas · branca", categoria:"Eletrodomésticos", preco:2149, de:0, disponibilidade:"sim", voltagem:true, desenho:"lavadora", foto:"" },
     { id:"rack", nome:"Rack com painel para TV até 55\"", detalhe:"1,80 m · freijó com off-white", categoria:"Sala", preco:649, de:0, disponibilidade:"sim", desenho:"rack", foto:"" },
-    { id:"comoda", nome:"Cômoda Califórnia", detalhe:"Gavetas amplas · linha Califórnia", categoria:"Quarto", preco:999, de:1299, disponibilidade:"sim", entregaGratis:true, desenho:"comoda", foto:"" },
-    { id:"armario", nome:"Cozinha Itatiaia Rose", detalhe:"Cozinha de aço Itatiaia · cor rosé", categoria:"Cozinha", preco:1599, de:1899, disponibilidade:"sim", entregaGratis:true, desenho:"armario", foto:"" },
+    { id:"comoda", nome:"Cômoda Califórnia", detalhe:"Gavetas amplas · linha Califórnia", categoria:"Quarto", preco:999, de:1299, disponibilidade:"sim", desenho:"comoda", foto:"" },
+    { id:"armario", nome:"Cozinha Itatiaia Rose", detalhe:"Cozinha de aço Itatiaia · cor rosé", categoria:"Cozinha", preco:1599, de:1899, disponibilidade:"sim", desenho:"armario", foto:"" },
     { id:"mesa", nome:"Mesa de jantar com 4 cadeiras", detalhe:"Tampo de vidro · 1,20 m", categoria:"Cozinha", preco:1199, de:0, disponibilidade:"sim", desenho:"mesa", foto:"" },
     { id:"microondas", nome:"Micro-ondas 30 L", detalhe:"Função descongelar · espelhado", categoria:"Eletrodomésticos", preco:699, de:0, disponibilidade:"sim", voltagem:true, desenho:"microondas", foto:"" },
-    { id:"colchao", nome:"Colchão solteiro D33 Portobel", detalhe:"Espuma densidade 33 · Portobel", categoria:"Quarto", preco:399, de:499, disponibilidade:"sim", entregaGratis:true, desenho:"colchao", foto:"" },
-    { id:"colchao2", nome:"Colchão solteiro D20 Umaflex", detalhe:"Espuma densidade 20 · Umaflex", categoria:"Quarto", preco:269, de:499, disponibilidade:"sim", entregaGratis:true, desenho:"colchao", foto:"" },
+    { id:"colchao", nome:"Colchão solteiro D33 Portobel", detalhe:"Espuma densidade 33 · Portobel", categoria:"Quarto", preco:399, de:499, disponibilidade:"sim", desenho:"colchao", foto:"" },
+    { id:"colchao2", nome:"Colchão solteiro D20 Umaflex", detalhe:"Espuma densidade 20 · Umaflex", categoria:"Quarto", preco:269, de:499, disponibilidade:"sim", desenho:"colchao", foto:"" },
     { id:"celular3", nome:"Smartphone 6,5\" 64 GB", detalhe:"Tela grande · bom custo-benefício", categoria:"Celulares", preco:799, de:0, disponibilidade:"sim", desenho:"celular3", foto:"" },
     { id:"fone", nome:"Fone de ouvido sem fio", detalhe:"Bluetooth · estojo carregador", categoria:"Celulares", preco:149, de:0, disponibilidade:"sim", desenho:"fone", foto:"" },
     { id:"ventilador", nome:"Ventilador de coluna 40 cm", detalhe:"6 pás · 3 velocidades", categoria:"Eletrodomésticos", preco:229, de:0, disponibilidade:"sim", voltagem:true, desenho:"ventilador", foto:"" }
