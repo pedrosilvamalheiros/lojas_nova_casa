@@ -7,6 +7,17 @@
 <meta name="claude:search" content="Site de uma rede de lojas de móveis, eletrodomésticos e celulares, em azul e branco, com abertura animada do logo centralizado e uma grande busca com sugestões. O visitante vê ofertas com contagem regressiva, navega por categorias, abre a ficha do produto com as parcelas, monta combos por ambiente numa casa ilustrada, escolhe a loja da sua cidade num mapa e envia o pedido pelo WhatsApp. Também conhecido como vitrine digital, catálogo online com carrinho e painel do lojista.">
 <meta name="description" content="Lojas Novacasa: móveis, camas, eletrodomésticos e celulares em até 24x sem entrada no crediário ou 10x sem juros no cartão. Cinco lojas na região e atendimento pelo WhatsApp.">
 <link rel="icon" href="marca/circulo.png">
+<link rel="apple-touch-icon" href="marca/circulo.png">
+<meta name="theme-color" content="#1200c8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Lojas Novacasa">
+<meta property="og:title" content="Lojas Novacasa – Móveis & Eletro">
+<meta property="og:description" content="Móveis, eletrodomésticos e celulares em até 24x sem entrada. Escolha pelo site e fale com a loja da sua cidade no WhatsApp.">
+<meta property="og:image" content="https://pedrosilvamalheiros.github.io/lojas_nova_casa/marca/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Nunito:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,7 +56,7 @@ button,input,select{font:inherit;color:inherit}
 .botao.zap:hover{background:var(--verde2);border-color:var(--verde2);box-shadow:0 10px 24px rgb(19 163 92/.3)}
 
 /* abertura animada (splash) */
-.splash{position:fixed;inset:0;z-index:100;background:var(--azul);display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 40%,#2f2bff 0%,var(--azul) 50%,#0b0098 100%);display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
 .splash.sai{transform:translateY(-100%)}
 .splash .centro{position:relative;width:min(340px,72vw);aspect-ratio:1;display:grid;place-items:center}
 .splash svg.anel{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -223,7 +234,7 @@ button,input,select{font:inherit;color:inherit}
 /* cartão de produto */
 .produto{position:relative;display:flex;flex-direction:column;background:#fff;color:var(--tinta);border:1px solid var(--linha);border-radius:22px;overflow:hidden;transition:transform .35s var(--suave),box-shadow .35s,border-color .3s}
 .produto:hover{transform:translateY(-6px);box-shadow:var(--sombra2);border-color:transparent}
-.produto .foto{position:relative;aspect-ratio:4/3;background:var(--gelo);display:grid;place-items:center;cursor:pointer;border:0;padding:0;width:100%}
+.produto .foto{position:relative;aspect-ratio:4/3;background:radial-gradient(120% 90% at 50% 30%,#fff 0,var(--gelo) 62%,#e9ebff 100%);display:grid;place-items:center;cursor:pointer;border:0;padding:0;width:100%}
 .produto .foto svg{width:84%;transition:transform .5s var(--mola)}
 .produto .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--suave)}
 .produto:hover .foto svg{transform:scale(1.06) translateY(-4px)}
@@ -299,6 +310,13 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .combo ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .combo li{display:flex;gap:10px;align-items:center;font-size:15px}
 .combo li svg{width:18px;height:18px;flex:none;color:#9ff0c6}
+.itens-combo{gap:10px!important;margin-top:16px!important}
+.itens-combo li{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.12);border-radius:14px;padding:8px 12px 8px 8px}
+.itens-combo .mini-c{width:52px;height:52px;flex:none;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.itens-combo .mini-c svg{width:92%;height:auto;color:inherit}
+.itens-combo .mini-c img{width:100%;height:100%;object-fit:cover}
+.itens-combo .n{flex:1;line-height:1.3}
+.itens-combo .v{font-weight:700;color:#dcdaff;font-size:14px;white-space:nowrap}
 .combo .de{margin-top:auto;padding-top:18px;font-size:15px;color:#c9c6ff;text-decoration:line-through}
 .combo .por{font:900 36px/1 Nunito,sans-serif}
 .combo .eco{align-self:flex-start;background:#fff;color:var(--azul);font-weight:800;font-size:14px;padding:5px 12px;border-radius:8px;margin-top:6px}
@@ -329,6 +347,9 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 @media(max-width:900px){.seguro .miolo{grid-template-columns:1fr}.selo-grande{max-width:320px}}
 @media(max-width:600px){.selo-grande .mini-selo:nth-of-type(4){top:-3%!important;right:-3%!important}.selo-grande .mini-selo:nth-of-type(3){top:16%!important}.selo-grande .mini-selo:nth-of-type(5){bottom:0!important;left:-3%!important}}
 @media(max-width:560px){.ao-pedido{display:none}}
+
+.dica-arraste{display:none}
+@media(max-width:640px){.dica-arraste{display:block;margin:8px 0 0;font-size:13.5px;color:var(--mudo);text-align:center}.casa{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.casa::-webkit-scrollbar{display:none}.casa svg{width:640px;max-width:none}}
 .ficha .botao{white-space:normal;text-align:center;line-height:1.25;padding-block:10px}
 @media(max-width:560px){.razoes{grid-template-columns:1fr}}
 
@@ -411,8 +432,11 @@ footer a:hover{text-decoration:underline}
 .janela-fundo.on{opacity:1;pointer-events:auto}
 .janela{width:min(960px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transform:translateY(24px) scale(.98);transition:transform .35s var(--suave);position:relative}
 .janela-fundo.on .janela{transform:none}
-.janela .foto-g{background:var(--gelo);display:grid;place-items:center;padding:28px;min-height:320px;position:relative}
+.janela .foto-g{background:radial-gradient(110% 90% at 50% 35%,#fff 0,var(--gelo) 60%,#e6e8ff 100%);display:grid;place-items:center;padding:28px;min-height:320px;position:relative}
 .janela .foto-g svg{width:100%}
+.eco-j{display:inline-block;margin-left:8px;text-decoration:none;background:var(--neon);color:#04310f;font-weight:800;font-size:12.5px;padding:2px 8px;border-radius:6px;vertical-align:1px}
+.janela .preco .de{text-decoration:none}
+.janela .preco .de>s{text-decoration:line-through}
 .janela .foto-g img{width:100%;height:100%;object-fit:cover;border-radius:16px}
 .janela .info{padding:32px;display:flex;flex-direction:column;gap:8px}
 .janela h2{font-size:28px;font-weight:900}
@@ -464,7 +488,8 @@ body.pedido-aberto .painel{transform:none}
 .fecho .nota{font-size:13px;color:var(--mudo);text-align:center;margin:0}
 
 .aviso-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);z-index:60;background:var(--tinta);color:#fff;padding:12px 16px 12px 12px;border-radius:16px;display:flex;gap:12px;align-items:center;box-shadow:var(--sombra2);transition:transform .45s var(--mola);font-weight:600;max-width:calc(100vw - 32px)}
-.aviso-toast.on{transform:translate(-50%,0)}
+.aviso-toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s var(--mola)}
+.aviso-toast:not(.on){visibility:hidden;transition:transform .45s var(--mola),visibility 0s .45s}
 .aviso-toast .mini{width:44px;height:36px;border-radius:8px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
 .aviso-toast .mini svg{width:100%}.aviso-toast .mini img{width:100%;height:100%;object-fit:cover}
 .aviso-toast button{border:0;background:#fff;color:var(--azul);font-weight:700;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
@@ -571,6 +596,7 @@ body.pedido-aberto .zap-flutua{display:none}
     </div>
     <div class="corpo-amb revela d1">
       <div class="casa" id="casa"></div>
+      <p class="dica-arraste">Arraste a casa para o lado para ver todos os produtos.</p>
       <div class="combo" id="combo"></div>
     </div>
   </div>
@@ -914,7 +940,7 @@ function abrirProduto(id){
       <span class="cat-nome" style="color:var(--mudo);font-weight:600;font-size:14px">${esc(p.categoria)}</span>
       <h2 id="janelaTitulo">${esc(p.nome)}</h2>
       <p style="margin:0;color:var(--mudo)">${esc(p.detalhe)}</p>
-      <div class="preco" style="margin-top:8px">${emOferta(p)?`<div class="de">de ${fmt(p.de)}</div>`:""}<div class="vista" style="font-size:34px">${fmt(p.preco)}<small>à vista</small></div>${n>1?`<div class="parc">ou ${n}x de ${fmt(p.preco/n)} sem juros no cartão</div>`:""}<div style="font-size:14px;color:var(--mudo)">ou em até ${LOJA.parcelasCrediario}x no crediário, sem entrada</div></div>
+      <div class="preco" style="margin-top:8px">${emOferta(p)?`<div class="de">de <s>${fmt(p.de)}</s> <span class="eco-j">Economize ${fmt(p.de-p.preco)}</span></div>`:""}<div class="vista" style="font-size:40px">${fmtSup(p.preco)}<small>à vista</small></div>${n>1?`<div class="parc">ou ${n}x de ${fmt(p.preco/n)} sem juros no cartão</div>`:""}<div style="font-size:14px;color:var(--mudo)">ou em até ${LOJA.parcelasCrediario}x no crediário, sem entrada</div></div>
       ${n>1?`<details class="parcelas"><summary>Ver todas as parcelas <span>+</span></summary><table>${Array.from({length:n},(_,i)=>`<tr><td>${i+1}x de ${fmt(p.preco/(i+1))}</td><td>sem juros</td></tr>`).join("")}</table></details>`:""}
       ${esg ? "" : `<div class="escolha">${p.voltagem?`<div class="volts" role="group" aria-label="Voltagem">${["110 V","220 V"].map(v=>`<button type="button" data-volt="${v}" aria-pressed="${v===voltSel}">${v}</button>`).join("")}</div>`:""}
         <div class="qtd"><button type="button" data-q="-1" aria-label="Diminuir">−</button><span id="qtdSel">1</span><button type="button" data-q="1" aria-label="Aumentar">+</button></div></div>`}
@@ -972,7 +998,7 @@ const combos = {};
     $("#pecas").innerHTML = base + pecas; $("#etqs").innerHTML = etqs;
     const c = combos[nome], el = $("#combo");
     el.innerHTML = `<span class="rot">Combo com ${Math.round(LOJA.ambientes[nome].desconto*100)}% de desconto</span><h3>${esc(nome)} completo</h3>
-      <ul>${c.itens.map(i => `<li><svg viewBox="0 0 24 24"><use href="#i-ok"/></svg>${esc(porId[i].nome)}</li>`).join("")}</ul>
+      <ul class="itens-combo">${c.itens.map(i => `<li><span class="mini-c">${imgProduto(porId[i])}</span><span class="n">${esc(porId[i].nome)}</span><span class="v">${fmt(porId[i].preco)}</span></li>`).join("")}</ul>
       <span class="de">separado: ${fmt(c.soma)}</span><span class="por">${fmt(c.preco)}</span><span class="eco">Economize ${fmt(c.soma - c.preco)}</span>
       <button class="botao branco" type="button" data-combo="${esc(nome)}">Levar o combo</button>`;
     if (animar) { el.classList.remove("troca"); void el.offsetWidth; el.classList.add("troca"); }
@@ -1097,6 +1123,7 @@ $("#abrirPedido").addEventListener("click", abrirPedido);
 $("#fecharPedido").addEventListener("click", fecharPedido);
 $("#fundoPedido").addEventListener("click", fecharPedido);
 mostrarCidade(cidade, false);
+{ const c = $("#casa"); if (c.scrollWidth > c.clientWidth) c.scrollLeft = (c.scrollWidth - c.clientWidth) / 2; }
 desenharPedido();
 }
 </script>
