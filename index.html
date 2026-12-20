@@ -327,6 +327,9 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .razao h3{font-size:19px;margin-bottom:4px}
 .razao p{margin:0;color:var(--mudo);font-size:15px}
 @media(max-width:900px){.seguro .miolo{grid-template-columns:1fr}.selo-grande{max-width:320px}}
+@media(max-width:600px){.selo-grande .mini-selo:nth-of-type(4){top:-3%!important;right:-3%!important}.selo-grande .mini-selo:nth-of-type(3){top:16%!important}.selo-grande .mini-selo:nth-of-type(5){bottom:0!important;left:-3%!important}}
+@media(max-width:560px){.ao-pedido{display:none}}
+.ficha .botao{white-space:normal;text-align:center;line-height:1.25;padding-block:10px}
 @media(max-width:560px){.razoes{grid-template-columns:1fr}}
 
 /* como comprar */
@@ -718,6 +721,10 @@ $("#telCentral").textContent = LOJA.telefoneCentral || "";
   }
 }
 
+// nome curto para as etiquetas da casa: para na primeira palavra que não cabe e tira "e", "de", "com" do fim
+const rotuloCurto = nome => { let r = ""; for (const w of nome.split(" ")) { const t = (r + " " + w).trim(); if (t.length > 16) break; r = t; }
+  return r.replace(/\s+(e|de|do|da|com|para|até)$/i, "") || nome.slice(0, 16); };
+
 /* ---------- logo vivo ---------- */
 {
   const lv = $("#logoVivo"), boia = $("#lvBoia"), inc = lv.querySelector(".lv-inclina");
@@ -807,7 +814,7 @@ const cartao = p => { const n = nCartao(p.preco), esg = p.disponibilidade==="nao
       <p class="det">${esc(p.detalhe)}</p>
       <div class="preco">${emOferta(p)?`<div class="de">${fmt(p.de)}</div>`:""}<div class="vista">${fmtSup(p.preco)}<small>à vista</small></div>${n>1?`<div class="parc">ou ${n}x de ${fmt(p.preco/n)} sem juros</div>`:""}</div>
       <div class="acoes">${esg ? `<a class="botao linha" target="_blank" rel="noopener" href="${zapUrl(`Olá, ${LOJA.nome}! Quando chega de novo: ${p.nome}?`)}">Avise-me quando chegar</a>`
-        : `<button class="botao" type="button" data-add="${esc(p.id)}">Adicionar ao pedido</button>`}</div>
+        : `<button class="botao" type="button" data-add="${esc(p.id)}">Adicionar<span class="ao-pedido"> ao pedido</span></button>`}</div>
     </div></article>`; };
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-abrir]"); if (a) return abrirProduto(a.dataset.abrir);
@@ -958,7 +965,7 @@ const combos = {};
         <g class="pend" style="animation-delay:${.4 + i*.15}s"><g transform="translate(${ax-66} ${topo}) rotate(${i%2?3:-3} 66 0)">
           <path class="cartao" d="M20 0h106a6 6 0 0 1 6 6v54a6 6 0 0 1-6 6H20L0 33z" fill="#fff" style="filter:drop-shadow(0 4px 8px rgb(7 0 90 / .16))"/>
           <circle cx="16" cy="33" r="4" fill="${a.parede}"/>
-          <text x="30" y="20" font-family="Figtree,sans-serif" font-size="12" font-weight="600" fill="#5b5d7e">${esc(p.nome.split(" ").reduce((a,w)=>(a+" "+w).trim().length<=16?(a+" "+w).trim():a,""))}</text>
+          <text x="30" y="20" font-family="Figtree,sans-serif" font-size="12" font-weight="600" fill="#5b5d7e">${esc(rotuloCurto(p.nome))}</text>
           <text x="30" y="42" font-family="Nunito,sans-serif" font-size="21" font-weight="900" fill="#1200c8">${fmt(p.preco).replace(",00","")}</text>
           <text x="30" y="57" font-family="Figtree,sans-serif" font-size="11" font-weight="700" fill="#0e874b">${n}x de ${fmt(p.preco/n)}</text>
         </g></g></g>`; });
@@ -1000,7 +1007,7 @@ if (!LOJA.cidades.some(c => c.id === cidade)) cidade = LOJA.cidades[0].id;
   const curva = (a,b) => `M${a.x} ${a.y} Q ${(a.x+b.x)/2+20} ${(a.y+b.y)/2-20} ${b.x} ${b.y}`;
   let m = `<rect width="600" height="440" fill="#f3f4ff"/>` + [[90,80,120],[420,300,140],[520,380,90],[60,380,110],[300,40,90]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e6e8ff"/>`).join("")
     + `<path d="${rio}" stroke="#d3daf7" stroke-width="22" fill="none" stroke-linecap="round"/><path d="${rio}" stroke="#a3b2f2" stroke-width="6" fill="none" stroke-linecap="round"/>`
-    + `<text x="470" y="160" font-family="Figtree,sans-serif" font-size="12" fill="#6b70a8" transform="rotate(-8 470 160)">rio Paraíba do Sul</text>`
+    + `<text x="300" y="226" font-family="Figtree,sans-serif" font-size="12" fill="#6b70a8" transform="rotate(-6 300 226)">rio Paraíba do Sul</text>`
     + [["vassouras","paty"],["paty","miguel"],["vassouras","rioflores"],["rioflores","paraiba"],["paty","paraiba"],["vassouras","miguel"]].filter(([a,b])=>pc[a]&&pc[b]).map(([a,b])=>`<path d="${curva(pc[a],pc[b])}" stroke="#fff" stroke-width="7" fill="none"/><path d="${curva(pc[a],pc[b])}" stroke="#c9cce0" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`).join("")
     + LOJA.cidades.map((c,i) => `<g class="pino" data-cid="${esc(c.id)}" tabindex="0" role="button" aria-label="Loja de ${esc(c.nome)}">
       <circle class="pulso" cx="${c.x}" cy="${c.y}" r="22" fill="#13a35c"/><ellipse cx="${c.x}" cy="${c.y}" rx="9" ry="3.5" fill="#0d0d2b" opacity=".2"/>
