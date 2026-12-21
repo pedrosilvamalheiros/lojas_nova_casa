@@ -422,6 +422,78 @@ footer a:hover{text-decoration:underline}
 @media(max-width:860px){footer .miolo{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){footer .miolo{grid-template-columns:1fr}}
 
+
+/* ===== imersivo ===== */
+.progresso{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--prog,0));background:linear-gradient(90deg,var(--azul),var(--ciano) 60%,var(--neon));pointer-events:none}
+.topo nav a.ativo{color:var(--azul)}
+.topo nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2.5px;border-radius:2px;background:var(--azul);transform:scaleX(0);transition:transform .35s var(--suave)}
+.topo nav a.ativo::after{transform:scaleX(1)}
+/* quanto cabe no bolso */
+.bolso{background:linear-gradient(180deg,#fff,var(--gelo))}
+.bolso-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:34px}
+.bolso-ctrl{background:#fff;border-radius:26px;padding:26px 28px 22px;box-shadow:var(--sombra2);position:relative;overflow:hidden}
+.bolso-ctrl::before{content:"";position:absolute;right:-60px;top:-90px;width:220px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(43 224 90/.18),transparent 70%)}
+.bolso-ctrl .rot-b{font-size:14px;font-weight:700;color:var(--mudo)}
+.bolso-valor{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px}
+.bolso-valor output{font:italic 800 64px/1 "Barlow Condensed",Nunito,sans-serif;color:var(--azul);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bolso-valor span{color:var(--mudo);font-weight:600}
+.faixa-range{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--azul),#2f2bff var(--p),var(--gelo2) var(--p));outline:none;cursor:pointer;margin:6px 0 16px}
+.faixa-range::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:7px solid var(--azul);box-shadow:0 6px 16px rgb(18 0 200/.35);transition:transform .2s var(--mola)}
+.faixa-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:7px solid var(--azul);box-shadow:0 6px 16px rgb(18 0 200/.35)}
+.faixa-range:active::-webkit-slider-thumb{transform:scale(1.15)}
+.faixa-range:focus-visible{outline:3px solid var(--azul3);outline-offset:6px}
+.bolso-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bolso-chips button{border:1.5px solid var(--linha);background:#fff;border-radius:99px;min-height:40px;padding:0 16px;font-weight:700;color:var(--azul);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.bolso-chips button:hover,.bolso-chips button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.bolso-conta{font:800 20px Nunito,sans-serif;margin:0 0 18px;color:var(--tinta)}
+.bolso-conta b{color:var(--azul)}
+.bolso-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.mini-p{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linha);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:opacity .45s var(--suave),filter .45s,transform .45s var(--suave),box-shadow .3s,border-color .3s}
+.mini-p .im{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 30%,#fff 0,var(--gelo) 62%,#e9ebff 100%)}
+.mini-p .im svg{width:78%}.mini-p .im img{width:100%;height:100%;object-fit:cover}
+.mini-p .tx{padding:10px 12px 12px;display:grid;gap:2px}
+.mini-p .tx b{font:800 14px/1.25 Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.mini-p .pa{font:italic 800 22px/1 "Barlow Condensed",Nunito,sans-serif;color:var(--azul)}
+.mini-p .pa small{font:600 12px Figtree,sans-serif;color:var(--mudo);font-style:normal}
+.mini-p .vv{font-size:12.5px;color:var(--mudo)}
+.mini-p.cabe{border-color:transparent;box-shadow:0 0 0 2px var(--neon),var(--sombra)}
+.mini-p.cabe::after{content:"Cabe";position:absolute;top:10px;right:10px;background:var(--neon);color:#04310f;font-weight:800;font-size:12px;padding:3px 9px;border-radius:99px;animation:surge .5s var(--mola)}
+.mini-p.fora{opacity:.38;filter:grayscale(.85);transform:scale(.97)}
+.mini-p:hover{transform:translateY(-4px);opacity:1;filter:none}
+@media(max-width:860px){.bolso-topo{grid-template-columns:1fr;gap:22px}}
+@media(max-width:600px){.bolso-lista{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.bolso-lista>*{scroll-snap-align:start}.bolso-valor output{font-size:54px}}
+/* casa: profundidade e luz */
+.cab-amb-dir{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.luz{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;border:0;background:#fff;box-shadow:var(--sombra);font-weight:700;color:var(--tinta);cursor:pointer;transition:background .3s,color .3s}
+.luz svg{width:20px;height:20px;transition:color .3s,filter .3s}
+.luz[aria-pressed=true]{background:var(--noite);color:#fff}
+.luz[aria-pressed=true] svg{color:var(--sol);filter:drop-shadow(0 0 6px rgb(255 228 92/.9))}
+.casa .cam{transition:transform .6s var(--suave)}
+.casa .cam-fundo{transform-origin:50% 50%;transform:translate(var(--fx,0px),var(--fy,0px)) scale(1.03)}
+.casa .cam-pecas{transform:translate(var(--mx,0px),var(--my,0px))}
+.casa .cam-etqs{transform:translate(var(--ex,0px),var(--ey,0px))}
+.noite-g{pointer-events:none}
+.noite-g .escuro{opacity:0;transition:opacity .9s ease;mix-blend-mode:multiply}
+.noite-g .cone,.noite-g .poca,.noite-g .bulbo,.noite-g .estrelas,.noite-g .tvluz{opacity:0;transition:opacity .9s ease}
+.noite-g .cone,.noite-g .poca,.noite-g .tvluz{mix-blend-mode:screen}
+.casa.noite .noite-g .escuro{opacity:.78}
+.casa.noite .noite-g .cone{opacity:.9}.casa.noite .noite-g .poca{opacity:.7}.casa.noite .noite-g .bulbo{opacity:1}.casa.noite .noite-g .estrelas{opacity:1}.casa.noite .noite-g .tvluz{opacity:.55}
+.casa.noite .noite-g .estrelas circle{animation:pisca 2.4s ease-in-out infinite}
+.casa .abajur{cursor:pointer}
+@keyframes pisca{50%{opacity:.3}}
+/* mapa: caminhão */
+.rota-ativa{fill:none;stroke:var(--azul);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.rota-ativa.vai{animation:rota 1.6s var(--suave) forwards}
+@keyframes rota{to{stroke-dashoffset:0}}
+.caminhao{pointer-events:none;opacity:0;transition:opacity .3s}
+.caminhao.on{opacity:1}
+/* cartões 3D */
+@media(hover:hover) and (pointer:fine){
+  .produto.tilt{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s linear,box-shadow .35s,border-color .3s}
+  .produto .brilho-c{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgb(255 255 255/.55),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;z-index:2}
+  .produto.tilt .brilho-c{opacity:1}
+}
+
 /* revelar ao rolar */
 .revela{opacity:0;transform:translateY(32px);transition:opacity .8s var(--suave),transform .8s var(--suave)}
 .revela.visto{opacity:1;transform:none}
@@ -516,7 +588,7 @@ body.pedido-aberto .zap-flutua{display:none}
 
 <div class="avisos" id="avisos" aria-live="off"></div>
 
-<header class="topo" id="topo">
+<header class="topo" id="topo"><span class="progresso" id="progresso" aria-hidden="true"></span>
   <div class="miolo">
     <a class="marca" href="#inicio"><img src="marca/logo-azul.svg" alt="Lojas Novacasa – Móveis & Eletro" width="618" height="165"></a>
     <div class="busca busca-topo" data-busca></div>
@@ -571,6 +643,22 @@ body.pedido-aberto .zap-flutua{display:none}
   </div>
 </section>
 
+<section class="bolso faixa" id="bolso">
+  <div class="miolo">
+    <div class="bolso-topo">
+      <div class="revela"><h2 class="titulo">Quanto cabe no seu bolso?</h2><p class="sub">Arraste e veja tudo o que sai por até esse valor por mês, no cartão em até 10x sem juros. No crediário, dá para dividir em até 24x sem entrada.</p></div>
+      <div class="bolso-ctrl revela d1">
+        <span class="rot-b">Parcela que cabe no mês</span>
+        <div class="bolso-valor"><output id="bolsoValor" for="bolsoRange">R$ 150</output><span>por mês</span></div>
+        <input class="faixa-range" type="range" id="bolsoRange" min="50" max="400" step="10" value="150" aria-label="Valor da parcela por mês">
+        <div class="bolso-chips" id="bolsoChips"></div>
+      </div>
+    </div>
+    <p class="bolso-conta" id="bolsoConta" aria-live="polite"></p>
+    <div class="bolso-lista" id="bolsoLista"></div>
+  </div>
+</section>
+
 <section class="faixa" id="produtos">
   <div class="miolo">
     <div class="cab revela"><div><h2 class="titulo">Todos os produtos</h2><p class="sub">Clique num produto para ver as parcelas e os detalhes.</p></div></div>
@@ -592,7 +680,7 @@ body.pedido-aberto .zap-flutua{display:none}
   <div class="miolo">
     <div class="cab revela">
       <div><h2 class="titulo">Leve o ambiente completo</h2><p class="sub">Combos prontos com desconto. Toque nas etiquetas para ver cada produto.</p></div>
-      <div class="abas-amb" id="abasAmb" role="tablist" aria-label="Ambientes"></div>
+      <div class="cab-amb-dir"><div class="abas-amb" id="abasAmb" role="tablist" aria-label="Ambientes"></div><button class="luz" id="botaoLuz" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Acender a luz</span></button></div>
     </div>
     <div class="corpo-amb revela d1">
       <div class="casa" id="casa"></div>
@@ -840,7 +928,7 @@ const cartao = p => { const n = nCartao(p.preco), esg = p.disponibilidade==="nao
       <p class="det">${esc(p.detalhe)}</p>
       <div class="preco">${emOferta(p)?`<div class="de">${fmt(p.de)}</div>`:""}<div class="vista">${fmtSup(p.preco)}<small>à vista</small></div>${n>1?`<div class="parc">ou ${n}x de ${fmt(p.preco/n)} sem juros</div>`:""}</div>
       <div class="acoes">${esg ? `<a class="botao linha" target="_blank" rel="noopener" href="${zapUrl(`Olá, ${LOJA.nome}! Quando chega de novo: ${p.nome}?`)}">Avise-me quando chegar</a>`
-        : `<button class="botao" type="button" data-add="${esc(p.id)}">Adicionar<span class="ao-pedido"> ao pedido</span></button>`}</div>
+        : `<button class="botao" type="button" data-add="${esc(p.id)}"><span>Adicionar<span class="ao-pedido"> ao pedido</span></span></button>`}</div>
     </div></article>`; };
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-abrir]"); if (a) return abrirProduto(a.dataset.abrir);
@@ -977,7 +1065,19 @@ const combos = {};
     + `<rect x="0" y="404" width="680" height="66" fill="#c8913f"/>` + [0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*90+30} 404v66" stroke="#b27f35" stroke-width="2"/>`).join("") + `<rect x="0" y="398" width="680" height="8" fill="#fff"/>`
     + `<ellipse cx="330" cy="440" rx="200" ry="20" fill="#1200c8" opacity=".85"/><ellipse cx="330" cy="440" rx="182" ry="14" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`
     + `<g><path d="M612 410l5-40h26l5 40z" fill="#fff" stroke="#c9cce0" stroke-width="2"/><path d="M630 372c-26-26-16-58-5-76 4 26 9 42 5 76zm2 0c9-32 32-48 50-48-12 16-25 38-50 48zm-4 0c-20-16-42-20-58-11 18 5 32 9 58 11z" fill="#13a35c"/></g>`;
-  $("#casa").innerHTML = `<svg viewBox="0 0 680 470" role="img" aria-label="Casa ilustrada com móveis e etiquetas de preço">${defs}${fundo}<g id="pecas"></g><g id="etqs"></g></svg>`;
+  const noite = `<g class="noite-g" aria-hidden="true">
+      <defs><linearGradient id="luzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
+      <radialGradient id="pocaG"><stop offset="0" stop-color="#ffdf94"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bulboG"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient></defs>
+      <rect class="escuro" width="680" height="470" fill="#140a6e"/>
+      <g class="estrelas">${[[322,74],[352,96],[330,128],[398,70],[426,112],[360,142],[434,150]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.2}" fill="#fff" style="animation-delay:${i*.35}s"/>`).join("")}<circle cx="412" cy="88" r="12" fill="#fff8d6"/><circle cx="418" cy="84" r="11" fill="#4b4a9a"/></g>
+      <path class="cone" d="M546 116h36l118 300H430z" fill="url(#luzG)"/>
+      <ellipse class="poca" cx="566" cy="424" rx="170" ry="30" fill="url(#pocaG)"/>
+      <circle class="bulbo" cx="564" cy="114" r="30" fill="url(#bulboG)"/>
+      <rect class="tvluz" x="-20" y="250" width="240" height="160" rx="80" fill="url(#pocaG)" opacity=".5"/>
+    </g>`;
+  const abajur = `<rect class="abajur" x="530" y="30" width="70" height="100" fill="transparent"/>`;
+  $("#casa").innerHTML = `<svg viewBox="0 0 680 470" role="img" aria-label="Casa ilustrada com móveis e etiquetas de preço">${defs}<g class="cam cam-fundo">${fundo}</g><g class="cam cam-pecas"><g id="pecas"></g></g>${noite}${abajur}<g class="cam cam-etqs"><g id="etqs"></g></g></svg>`;
   function montar(nome, animar){
     const a = LOJA.ambientes[nome]; $("#parede").setAttribute("fill", a.parede);
     let base = "", pecas = "", etqs = "";
@@ -1014,6 +1114,41 @@ const combos = {};
   $("#abasAmb").addEventListener("click", e => { const b = e.target.closest("button"); if (b) trocar(b.dataset.amb); });
   $("#casa").addEventListener("keydown", e => { const g = e.target.closest("[data-abrir]"); if (g && (e.key==="Enter"||e.key===" ")) { e.preventDefault(); abrirProduto(g.dataset.abrir); } });
   $("#combo").addEventListener("click", e => { const b = e.target.closest("[data-combo]"); if (b) adicionar(combos[b.dataset.combo].id, "", 1, $("#casa svg")); });
+  // luz: acende e apaga a casa (dia e noite)
+  const casa = $("#casa"), bl = $("#botaoLuz");
+  const luz = () => { const on = casa.classList.toggle("noite"); bl.setAttribute("aria-pressed", on); bl.querySelector("span").textContent = on ? "Apagar a luz" : "Acender a luz"; };
+  bl.addEventListener("click", luz);
+  casa.addEventListener("click", e => { if (e.target.closest(".abajur")) luz(); });
+  // profundidade: o fundo, os móveis e as etiquetas andam em ritmos diferentes com o mouse
+  if (!calmo && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    casa.addEventListener("pointermove", e => { const r = casa.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      [["fx",-6],["fy",-4],["mx",8],["my",4],["ex",16],["ey",8]].forEach(([k,v],i) => casa.style.setProperty("--"+k, ((i%2?y:x)*v*2).toFixed(1)+"px")); });
+    casa.addEventListener("pointerleave", () => ["fx","fy","mx","my","ex","ey"].forEach(k => casa.style.setProperty("--"+k, "0px")));
+  }
+}
+
+/* ---------- quanto cabe no bolso ---------- */
+{
+  const lista = P.filter(p => p.disponibilidade !== "nao").map(p => { const n = nCartao(p.preco); return { p, n, parc: p.preco / n }; }).sort((a,b) => a.parc - b.parc || a.p.preco - b.p.preco);
+  const el = $("#bolsoLista"), rg = $("#bolsoRange"), out = $("#bolsoValor");
+  el.innerHTML = lista.map(({p,n,parc}) => `<button type="button" class="mini-p" data-abrir="${esc(p.id)}" data-parc="${parc.toFixed(2)}"><span class="im">${imgProduto(p)}</span><span class="tx"><b>${esc(p.nome)}</b><span class="pa">${n}x ${fmt(parc)}</span><span class="vv">${fmt(p.preco)} à vista</span></span></button>`).join("");
+  const chips = [80, 150, 250, 350];
+  $("#bolsoChips").innerHTML = chips.map(v => `<button type="button" data-v="${v}" aria-pressed="false">Até ${fmt(v).replace(",00","")}</button>`).join("");
+  let anim = 0;
+  const pintar = v => { rg.style.setProperty("--p", ((v - rg.min) / (rg.max - rg.min) * 100) + "%");
+    const cards = $$("#bolsoLista .mini-p"); let c = 0;
+    cards.forEach(k => { const ok = +k.dataset.parc <= v + .001; k.classList.toggle("cabe", ok); k.classList.toggle("fora", !ok); if (ok) c++; });
+    $("#bolsoConta").innerHTML = c ? `<b>${c} ${c===1?"produto cabe":"produtos cabem"}</b> em parcelas de até ${fmt(v)} por mês` : `Aumente um pouco a parcela para ver os produtos`;
+    $$("#bolsoChips button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === v)); };
+  const mostrarValor = v => { out.textContent = fmt(v).replace(",00",""); };
+  // o número sobe e desce contando, como um painel
+  const contar = (de, para) => { cancelAnimationFrame(anim); if (calmo) return mostrarValor(para); const t0 = performance.now();
+    const passo = t => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); mostrarValor(Math.round(de + (para - de) * e)); if (k < 1) anim = requestAnimationFrame(passo); };
+    anim = requestAnimationFrame(passo); };
+  let atual = +rg.value;
+  rg.addEventListener("input", () => { const v = +rg.value; mostrarValor(v); atual = v; pintar(v); });
+  $("#bolsoChips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const v = +b.dataset.v; contar(atual, v); rg.value = v; atual = v; pintar(v); });
+  mostrarValor(atual); pintar(atual);
 }
 
 /* ---------- segurança ---------- */
@@ -1039,13 +1174,30 @@ if (!LOJA.cidades.some(c => c.id === cidade)) cidade = LOJA.cidades[0].id;
       <circle class="pulso" cx="${c.x}" cy="${c.y}" r="22" fill="#13a35c"/><ellipse cx="${c.x}" cy="${c.y}" rx="9" ry="3.5" fill="#0d0d2b" opacity=".2"/>
       <g class="cai" style="animation-delay:${.15+i*.14}s"><path class="gota" d="M${c.x} ${c.y}c-4-8-18-18-18-32a18 18 0 0 1 36 0c0 14-14 24-18 32z" fill="#1200c8"/><circle cx="${c.x}" cy="${c.y-32}" r="7" fill="#fff"/>
       <text x="${c.x}" y="${c.y+22}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#0d0d2b" stroke="#f3f4ff" stroke-width="4" paint-order="stroke">${esc(c.nome)}</text></g></g>`).join("")
+    + `<path class="rota-ativa" id="rotaAtiva" d=""/>`
+    + `<g class="caminhao" id="caminhao"><g transform="translate(-17 -24)"><rect x="0" y="6" width="22" height="15" rx="2.5" fill="#1200c8"/><path d="M22 10h7l5 6v5H22z" fill="#2a1cf0"/><path d="M24 12h4l3 4h-7z" fill="#cfe9ff"/><text x="11" y="16.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7" fill="#fff">n</text><circle cx="7" cy="22" r="3.4" fill="#0d0d2b"/><circle cx="7" cy="22" r="1.3" fill="#c9cce0"/><circle cx="28" cy="22" r="3.4" fill="#0d0d2b"/><circle cx="28" cy="22" r="1.3" fill="#c9cce0"/></g></g>`
     + `<text x="584" y="428" text-anchor="end" font-family="Figtree,sans-serif" font-size="12" fill="#6b70a8">Mapa ilustrativo</text>`;
   $("#mapa").innerHTML = `<svg viewBox="0 0 600 440" role="img" aria-label="Mapa ilustrativo das lojas">${m}</svg>`;
   $("#listaCid").innerHTML = LOJA.cidades.map(c => `<button type="button" data-cid="${esc(c.id)}" aria-pressed="false">${esc(c.nome)}</button>`).join("");
   $("#cliCidade").innerHTML = LOJA.cidades.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("");
   $("#rodapeCid").innerHTML = LOJA.cidades.map(c => `<li><a href="#lojas" data-cid="${esc(c.id)}">${esc(c.nome)}</a></li>`).join("");
 }
+let rafCaminhao = 0;
+function viajar(de, para){
+  const a = LOJA.cidades.find(x => x.id === de), b = LOJA.cidades.find(x => x.id === para), cam = $("#caminhao"), rota = $("#rotaAtiva");
+  if (!a || !b || a === b || calmo) return;
+  const cx = (a.x+b.x)/2 + 20, cy = (a.y+b.y)/2 - 20, d = `M${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
+  rota.setAttribute("d", d); const len = rota.getTotalLength(); rota.style.setProperty("--len", len);
+  rota.classList.remove("vai"); void rota.getBoundingClientRect(); rota.classList.add("vai");
+  cancelAnimationFrame(rafCaminhao); cam.classList.add("on"); const t0 = performance.now(), dur = 1600;
+  const ponto = t => [(1-t)*(1-t)*a.x + 2*(1-t)*t*cx + t*t*b.x, (1-t)*(1-t)*a.y + 2*(1-t)*t*cy + t*t*b.y];
+  const passo = now => { const k = Math.min(1, (now - t0) / dur), e = k<.5 ? 2*k*k : 1 - Math.pow(-2*k+2, 2)/2; const [x,y] = ponto(e), [x2] = ponto(Math.min(1, e + .02));
+    cam.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${x2 < x ? -1 : 1} 1)`);
+    if (k < 1) rafCaminhao = requestAnimationFrame(passo); else setTimeout(() => cam.classList.remove("on"), 900); };
+  rafCaminhao = requestAnimationFrame(passo);
+}
 function mostrarCidade(id, animar){
+  if (animar && typeof cidade !== "undefined" && cidade !== id) viajar(cidade, id);
   cidade = id; guardar("novacasa-cidade", id);
   const c = LOJA.cidades.find(x => x.id === id);
   $$("#mapa .pino").forEach(g => g.classList.toggle("ativo", g.dataset.cid === id));
@@ -1123,6 +1275,25 @@ $("#abrirPedido").addEventListener("click", abrirPedido);
 $("#fecharPedido").addEventListener("click", fecharPedido);
 $("#fundoPedido").addEventListener("click", fecharPedido);
 mostrarCidade(cidade, false);
+/* ---------- barra de progresso e menu que acompanha a rolagem ---------- */
+{
+  const barra = $("#progresso"), links = [...$$(".topo nav a")]; let pedido = false;
+  const atualizar = () => { pedido = false; const h = document.documentElement.scrollHeight - innerHeight; barra.style.setProperty("--prog", h > 0 ? (scrollY / h).toFixed(4) : 0);
+    // o logo do topo se afasta conforme a página desce
+    const lv = $("#logoVivo"); if (lv && !calmo) { const k = Math.min(1, scrollY / 500); lv.style.transform = `translateY(${k*60}px) scale(${1 - k*.12})`; lv.style.opacity = 1 - k*.7; } };
+  addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }, { passive:true }); atualizar();
+  const secoes = links.map(a => $(a.getAttribute("href"))).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+  secoes.forEach(s => io.observe(s));
+}
+/* ---------- cartões com profundidade ---------- */
+if (!calmo && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  document.addEventListener("pointermove", e => { const c = e.target.closest(".produto"); $$(".produto.tilt").forEach(o => { if (o !== c) o.classList.remove("tilt"); }); if (!c) return;
+    if (!c.querySelector(".brilho-c")) c.insertAdjacentHTML("beforeend", `<span class="brilho-c" aria-hidden="true"></span>`);
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.classList.add("tilt"); c.style.setProperty("--ry", ((x - .5) * 8).toFixed(2) + "deg"); c.style.setProperty("--rx", ((.5 - y) * 8).toFixed(2) + "deg");
+    c.style.setProperty("--gx", (x*100).toFixed(1) + "%"); c.style.setProperty("--gy", (y*100).toFixed(1) + "%"); }, { passive:true });
+}
 { const c = $("#casa"); if (c.scrollWidth > c.clientWidth) c.scrollLeft = (c.scrollWidth - c.clientWidth) / 2; }
 desenharPedido();
 }
