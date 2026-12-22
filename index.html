@@ -413,7 +413,11 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .lojas.visto .pino .cai{animation:caiPino .7s var(--mola) both}
 .pino .pulso{transform-box:fill-box;transform-origin:center;opacity:0}
 .pino.ativo .pulso{animation:pulso 1.8s ease-out infinite}
-.pino.ativo .gota{fill:var(--verde)}
+.pino .gota{filter:drop-shadow(0 3px 4px rgb(13 13 43/.18));transition:fill .3s,stroke .3s}
+.pino .miolo-pino{transition:fill .3s}
+.pino.ativo .gota{fill:var(--verde);stroke:var(--verde)}
+.pino.ativo .miolo-pino{fill:#fff}
+.pino:hover:not(.ativo) .gota{stroke:var(--verde)}
 .pino:focus-visible .gota{stroke:var(--tinta);stroke-width:3}
 @keyframes caiPino{from{transform:translateY(-120px);opacity:0}50%{opacity:1}}
 @keyframes pulso{from{opacity:.6;transform:scale(.3)}to{opacity:0;transform:scale(2.2)}}
@@ -1262,24 +1266,15 @@ if (!LOJA.cidades.some(c => c.id === cidade)) cidade = LOJA.cidades[0].id;
     + [["vassouras","paty"],["paty","miguel"],["vassouras","rioflores"],["rioflores","paraiba"],["paty","paraiba"],["vassouras","miguel"]].filter(([a,b])=>pc[a]&&pc[b]).map(([a,b])=>`<path d="${curva(pc[a],pc[b])}" stroke="#fff" stroke-width="7" fill="none"/><path d="${curva(pc[a],pc[b])}" stroke="#c9cce0" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`).join("")
     + LOJA.cidades.map((c,i) => `<g class="pino" data-cid="${esc(c.id)}" tabindex="0" role="button" aria-label="Loja de ${esc(c.nome)}">
       <circle class="pulso" cx="${c.x}" cy="${c.y}" r="22" fill="#13a35c"/><ellipse cx="${c.x}" cy="${c.y}" rx="9" ry="3.5" fill="#0d0d2b" opacity=".2"/>
-      <g class="cai" style="animation-delay:${.15+i*.14}s"><path class="gota" d="M${c.x} ${c.y}c-4-8-18-18-18-32a18 18 0 0 1 36 0c0 14-14 24-18 32z" fill="#1200c8"/><circle cx="${c.x}" cy="${c.y-32}" r="7" fill="#fff"/>
+      <g class="cai" style="animation-delay:${.15+i*.14}s"><path class="gota" d="M${c.x} ${c.y}c-4-8-18-18-18-32a18 18 0 0 1 36 0c0 14-14 24-18 32z" fill="#fff" stroke="#c3c7e4" stroke-width="1.5"/><circle class="miolo-pino" cx="${c.x}" cy="${c.y-32}" r="7" fill="#c3c7e4"/>
       <text x="${c.x}" y="${c.y+22}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#0d0d2b" stroke="#f3f4ff" stroke-width="4" paint-order="stroke">${esc(c.nome)}</text></g></g>`).join("")
-    + `<path class="rota-ativa" id="rotaAtiva" d=""/>`
     + `<text x="584" y="428" text-anchor="end" font-family="Figtree,sans-serif" font-size="12" fill="#6b70a8">Mapa ilustrativo</text>`;
   $("#mapa").innerHTML = `<svg viewBox="0 0 600 440" role="img" aria-label="Mapa ilustrativo das lojas">${m}</svg>`;
   $("#listaCid").innerHTML = LOJA.cidades.map(c => `<button type="button" data-cid="${esc(c.id)}" aria-pressed="false">${esc(c.nome)}</button>`).join("");
   $("#cliCidade").innerHTML = LOJA.cidades.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("");
   $("#rodapeCid").innerHTML = LOJA.cidades.map(c => `<li><a href="#lojas" data-cid="${esc(c.id)}">${esc(c.nome)}</a></li>`).join("");
 }
-function viajar(de, para){
-  const a = LOJA.cidades.find(x => x.id === de), b = LOJA.cidades.find(x => x.id === para), rota = $("#rotaAtiva");
-  if (!a || !b || a === b || calmo) return;
-  const cx = (a.x+b.x)/2 + 20, cy = (a.y+b.y)/2 - 20;
-  rota.setAttribute("d", `M${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`); rota.style.setProperty("--len", rota.getTotalLength());
-  rota.classList.toggle("vai", false); void rota.getBoundingClientRect(); rota.classList.add("vai");
-}
 function mostrarCidade(id, animar){
-  if (animar && typeof cidade !== "undefined" && cidade !== id) viajar(cidade, id);
   cidade = id; guardar("novacasa-cidade", id);
   const c = LOJA.cidades.find(x => x.id === id);
   $$("#mapa .pino").forEach(g => g.classList.toggle("ativo", g.dataset.cid === id));
