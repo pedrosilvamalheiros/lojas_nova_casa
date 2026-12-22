@@ -15,7 +15,8 @@ const LOJA = {
   parcelasCartao: 10,            // sem juros no cartão
   parcelasCrediario: 24,         // no crediário, sem entrada
   parcelaMinima: 50,             // valor mínimo de cada parcela no cartão
-  fimOfertas: "domingo",         // a contagem das ofertas termina no domingo, 23h59
+  fimOfertas: "",                // data real do fim das ofertas (ex. "2026-12-31"); vazio esconde a contagem
+  site: "https://pedrosilvamalheiros.github.io/lojas_nova_casa/", // endereço do site, usado no "Mandar para alguém"
   pagamentos: ["Crediário em até 24x sem entrada", "Cartão de crédito em até 10x sem juros", "Pix ou dinheiro (à vista)", "Cartão de débito"],
 
   categorias: [
@@ -49,7 +50,7 @@ const LOJA = {
     { id:"cama", nome:"Cama box casal conjugado Dream Ortobom", detalhe:"Box conjugado com colchão · Ortobom", categoria:"Quarto", preco:799, de:949, disponibilidade:"sim", desenho:"cama", foto:"" },
     { id:"guardaroupa", nome:"Roupeiro Panamá 2 portas com espelho", detalhe:"2 portas · espelho na porta", categoria:"Quarto", preco:1299, de:1649, disponibilidade:"sim", desenho:"guardaroupa", foto:"" },
     { id:"fogao", nome:"Fogão 4 bocas com acendimento automático", detalhe:"Forno de 62 L · inox", categoria:"Cozinha", preco:1149, de:0, disponibilidade:"sim", desenho:"fogao", foto:"" },
-    { id:"poltrona", nome:"Poltrona decorativa", detalhe:"Linho azul · pés de madeira", categoria:"Sala", preco:599, de:0, disponibilidade:"poucas", desenho:"poltrona", foto:"" },
+    { id:"poltrona", nome:"Poltrona decorativa", detalhe:"Linho azul · pés de madeira", categoria:"Sala", preco:599, de:0, disponibilidade:"sim", desenho:"poltrona", foto:"" },
     { id:"celular2", nome:"Smartphone 6,6\" 128 GB", detalhe:"Bateria de 5000 mAh · 4 GB de RAM", categoria:"Celulares", preco:1199, de:0, disponibilidade:"sim", desenho:"celular2", foto:"" },
     { id:"lavadora", nome:"Máquina de lavar 13 kg", detalhe:"12 programas · branca", categoria:"Eletrodomésticos", preco:2149, de:0, disponibilidade:"sim", voltagem:true, desenho:"lavadora", foto:"" },
     { id:"rack", nome:"Rack com painel para TV até 55\"", detalhe:"1,80 m · freijó com off-white", categoria:"Sala", preco:649, de:0, disponibilidade:"sim", desenho:"rack", foto:"" },
