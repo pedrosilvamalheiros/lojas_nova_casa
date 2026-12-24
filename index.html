@@ -949,6 +949,65 @@ body.pedido-aberto .aviso-toast{opacity:0;pointer-events:none}
 .ficha dd a{color:var(--azul);font-weight:700}
 .via-central{margin:0;font-size:13.5px;color:var(--mudo)}
 @media(max-width:520px){.ficha dl>div{grid-template-columns:1fr;gap:2px}.dica-mapa{font-size:12.5px;left:10px;top:10px}}
+
+/* ===== topo centralizado, sem a oferta, e logo nítido ===== */
+.hero{text-align:center}
+.hero .miolo.hero-grade{display:block;max-width:860px}
+.hero-txt{display:flex;flex-direction:column;align-items:center}
+.hero .logo-vivo{width:min(460px,80vw);margin:0 auto 26px}
+.hero h1{max-width:17ch;margin:0 auto;font-size:clamp(36px,4.6vw,62px)}
+.hero p.lead{margin:18px auto 30px;max-width:46ch}
+.hero .busca{margin:0 auto;width:100%;max-width:640px}
+.hero .atalhos{justify-content:center}
+.fundo-hero::before{left:50%;top:40%}
+/* letras sempre nítidas: sem camada 3D, sem brilho borrado, sem halo e sem sombra difusa */
+.logo-vivo{perspective:none}
+.logo-vivo::before,.lv-brilho,.lv-reflexo{display:none}
+.lv-inclina{transform:none!important;transform-style:flat}
+.lv-boia{animation:none}
+.logo-vivo svg{filter:none;shape-rendering:geometricPrecision}
+.logo-vivo .lv-nova path,.logo-vivo .lv-lojas path,.logo-vivo .lv-sub path{backface-visibility:visible}
+main>section.faixa.hero{padding-bottom:calc(clamp(60px,7vw,90px) + 40px)}
+@media(min-width:901px) and (max-height:760px){.hero .logo-vivo{width:300px;margin-bottom:14px}.hero h1{font-size:clamp(38px,3.6vw,50px);max-width:20ch}.hero p.lead{margin:12px auto 22px}}
+
+/* ===== celular: alinhamentos finos ===== */
+@media(max-width:760px){
+  main>section.faixa.hero{padding-bottom:96px}
+  .hero .logo-vivo{width:min(330px,84vw);margin-bottom:20px}
+  .hero h1{font-size:clamp(31px,8.4vw,40px);max-width:14ch}
+  .hero p.lead{font-size:16px;margin:14px auto 24px}
+  /* atalhos numa linha só, deslizando, sem sobra solta */
+  .hero .atalhos{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:100%;margin:18px 0 0;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+  .hero .atalhos::-webkit-scrollbar{display:none}
+  .hero .atalhos button{flex:none;scroll-snap-align:start}
+  .confianca{margin-top:-64px}
+  .confianca li{padding:14px 12px}
+  /* categorias: nomes cabem inteiros */
+  .cats{gap:10px}
+  .cat{padding:16px 14px 16px;border-radius:24px}
+  .cat b{font-size:clamp(14px,4.1vw,19px);letter-spacing:-.035em;white-space:nowrap}
+  .busca input{min-width:0}
+  .busca .campo{padding-left:14px}
+  .cat::after{width:30px;height:30px;right:12px;top:12px;background-size:12px}
+  /* simulador: botões do mesmo tamanho */
+  .bolso-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bolso-chips button{padding:0 8px}
+  /* lojas: botões das cidades alinhados em grade */
+  .lista-cid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lista-cid button{justify-content:flex-start;padding:0 12px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lista-cid button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+  .ficha dd a{white-space:nowrap}
+  /* rodapé: formas de pagamento e colunas lado a lado */
+  footer .pags{gap:6px}
+  footer .pags span{font-size:12.5px;padding:5px 9px}
+  .zap-flutua{width:54px;height:54px;right:14px;bottom:14px}
+  .zap-flutua svg{width:27px;height:27px}
+}
+@media(max-width:560px){
+  footer .miolo{grid-template-columns:1fr 1fr;column-gap:20px}
+  footer .miolo>:first-child{grid-column:1/-1}
+  footer .miolo>:last-child{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -1019,9 +1078,6 @@ body.pedido-aberto .aviso-toast{opacity:0;pointer-events:none}
       <p class="lead entra" style="animation-delay:.25s">Móveis, eletrodomésticos e celulares com entrega e montagem, em cinco lojas perto de você.</p>
       <div class="busca entra" style="animation-delay:.35s" data-busca data-grande></div>
       <div class="atalhos entra" style="animation-delay:.45s" id="atalhos"></div>
-    </div>
-    <div class="vitrine entra" style="animation-delay:.2s">
-      <article class="oferta-semana" id="ofertaSemana"></article>
     </div>
   </div>
 </section>
@@ -1738,15 +1794,6 @@ mostrarCidade(cidade, false);
 }
 /* ---------- topo de vendas: a maior oferta da semana ---------- */
 {
-  // a oferta com o maior desconto do festival vai na vitrine (preço real, do Instagram da loja)
-  const top = P.filter(p => emOferta(p) && p.disponibilidade !== "nao").sort((a, b) => descPct(b) - descPct(a))[0];
-  const box = $("#ofertaSemana");
-  if (top) { const n = nCartao(top.preco);
-    box.innerHTML = `<button class="im" type="button" data-abrir="${esc(top.id)}" aria-label="Ver detalhes de ${esc(top.nome)}">${imgProduto(top)}<span class="etiq desc">-${descPct(top)}%</span></button>
-      <div class="tx"><span class="rot">Maior desconto da semana</span><h3>${esc(top.nome)}</h3>
-      <div class="de">${fmt(top.de)}</div><div class="vista">${fmtSup(top.preco)}</div>${n > 1 ? `<div class="parc">ou ${n}x de ${fmt(top.preco / n)} sem juros</div>` : ""}</div>
-      <div class="acoes"><button class="botao" type="button" data-add="${esc(top.id)}">Adicionar</button><button class="botao linha" type="button" data-abrir="${esc(top.id)}">Detalhes</button></div>`;
-  } else box.hidden = true;
 }
 
 /* ---------- botões com toque suave: uma onda sai do ponto tocado ---------- */
@@ -1828,7 +1875,7 @@ barraPed(pedido.reduce((s,i)=>s+i.qtd,0), pedido.reduce((s,i)=>s+i.qtd*porId[i.i
   const barra = $("#progresso"), links = [...$$(".topo nav a")]; let pedido = false;
   const atualizar = () => { pedido = false; const h = document.documentElement.scrollHeight - innerHeight; barra.style.setProperty("--prog", h > 0 ? (scrollY / h).toFixed(4) : 0);
     // o logo do topo se afasta conforme a página desce
-    const lv = $("#logoVivo"); if (lv && !calmo) { const k = Math.min(1, Math.max(0, -$("#inicio").getBoundingClientRect().top / 500)); lv.style.transform = `translateY(${k*60}px) scale(${1 - k*.12})`; lv.style.opacity = 1 - k*.7; } };
+  };
   addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }, { passive:true }); atualizar();
   const secoes = links.map(a => $(a.getAttribute("href"))).filter(Boolean);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
