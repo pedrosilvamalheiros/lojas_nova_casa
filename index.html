@@ -606,6 +606,7 @@ main>section.faixa.hero{margin-top:10px;background:radial-gradient(70% 90% at 80
 .passos-ped li{counter-increment:pp;font-size:12.5px;font-weight:700;color:var(--mudo);border-top:3px solid var(--linha);padding-top:6px;line-height:1.25}
 .passos-ped li::before{content:counter(pp) ". "}
 .passos-ped li.on{color:var(--azul);border-color:var(--azul)}
+@media(max-width:760px),(max-height:760px){.passos-ped{display:none}}
 
 /* assinatura das seções: o telhado com as cores da borda do logo */
 .titulo::before{content:"";display:block;width:48px;height:15px;margin-bottom:14px;background:linear-gradient(90deg,#3b2cff,#5ee7ff 55%,#ffe45c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M3 12.5L24 2.5l21 10' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M3 12.5L24 2.5l21 10' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -865,6 +866,89 @@ body.na-chegada{overflow:hidden}
 .oferta-semana .vista{font-size:36px}
 .oferta-semana .botao{min-height:48px;font-size:15.5px}
 @media(max-width:560px){.vitrine::before,.vitrine::after{display:none}.vitrine{padding:4px 0 0}.oferta-semana{display:grid!important}.oferta-semana .im{aspect-ratio:1}.oferta-semana h3{font-size:15px}.oferta-semana .vista{font-size:25px}.oferta-semana .botao{min-height:40px;font-size:14.5px}}
+
+/* ===================== acabamento final ===================== */
+body.pedido-aberto .aviso-toast{opacity:0;pointer-events:none}
+/* botões */
+.botao{min-height:50px;padding:0 24px;font-weight:700;letter-spacing:-.005em;background:linear-gradient(180deg,#2d1ff4,var(--azul));border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 10px 20px -8px rgb(18 0 200/.55)}
+.botao:hover{background:linear-gradient(180deg,#3b2cff,#1708d8);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 16px 30px -10px rgb(18 0 200/.6)}
+.botao:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.botao:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--azul3)}
+.botao.linha{background:#fff;border:1.5px solid var(--borda);color:var(--azul);box-shadow:0 1px 2px rgb(13 13 43/.05)}
+.botao.linha:hover{border-color:var(--azul);background:var(--gelo);box-shadow:0 8px 18px -8px rgb(18 0 200/.3)}
+.botao.zap{background:linear-gradient(180deg,#19b96a,var(--verde));box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 10px 20px -8px rgb(19 163 92/.6)}
+.botao.zap:hover{background:linear-gradient(180deg,#1cc472,var(--verde2))}
+.botao svg{transition:transform .35s var(--mola)}
+.botao:hover svg{transform:scale(1.12) rotate(-8deg)}
+.botao[aria-disabled=true]{opacity:.55;pointer-events:none;filter:saturate(.5);box-shadow:none}
+.abrir-pedido{background:linear-gradient(180deg,#2d1ff4,var(--azul));box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 10px 20px -8px rgb(18 0 200/.55);transition:transform .3s var(--mola),box-shadow .3s}
+.abrir-pedido:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 16px 30px -10px rgb(18 0 200/.6)}
+.abrir-pedido:active{transform:scale(.96)}
+.atalhos button,.abas-cat button,.lista-cid button,.bolso-chips button,.abas-amb button{transition:background .25s,color .25s,border-color .25s,transform .3s var(--mola),box-shadow .3s}
+.atalhos button:hover,.abas-cat button:hover,.lista-cid button:hover,.bolso-chips button:hover{transform:translateY(-2px)}
+.atalhos button:active,.abas-cat button:active,.lista-cid button:active,.bolso-chips button:active{transform:scale(.95)}
+.abas-cat button[aria-pressed=true],.lista-cid button[aria-pressed=true]{box-shadow:0 10px 20px -8px rgb(18 0 200/.55)}
+.setas button{transition:transform .3s var(--mola),background .2s,color .2s}
+.setas button:hover{transform:scale(1.08)}.setas button:active{transform:scale(.92)}
+.zap-flutua:hover{transform:scale(1.08) rotate(-6deg)}
+.zap-flutua::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgb(19 163 92/.5);animation:chamaZap 2.6s 4s infinite}
+@keyframes chamaZap{0%{box-shadow:0 0 0 0 rgb(19 163 92/.5)}70%,100%{box-shadow:0 0 0 16px rgb(19 163 92/0)}}
+.fav:active{transform:scale(.85)}
+.faq summary{transition:color .2s}.faq summary:hover{color:var(--azul)}
+.faq details p{transform-origin:top}
+/* animações das funções */
+.janela-fundo.on .janela{animation:janelaEntra .55s var(--mola)}
+@keyframes janelaEntra{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.janela-fundo.on .janela .info>*{animation:sobe .5s var(--suave) both}
+.janela-fundo.on .janela .info>*:nth-child(2){animation-delay:.05s}.janela-fundo.on .janela .info>*:nth-child(3){animation-delay:.1s}.janela-fundo.on .janela .info>*:nth-child(4){animation-delay:.15s}.janela-fundo.on .janela .info>*:nth-child(5){animation-delay:.2s}.janela-fundo.on .janela .info>*:nth-child(n+6){animation-delay:.25s}
+.janela-fundo.on .janela .foto-g svg,.janela-fundo.on .janela .foto-g img{animation:fotoEntra .7s .1s var(--mola) both}
+@keyframes fotoEntra{from{opacity:0;transform:scale(.8) translateY(20px)}}
+.itens .item.novo{animation:itemEntra .5s var(--mola)}
+@keyframes itemEntra{from{opacity:0;transform:translateX(40px) scale(.95);background:var(--gelo)}}
+.itens .item.mudou .qtd span{display:inline-block;animation:numPula .4s var(--mola)}
+@keyframes numPula{40%{transform:scale(1.5);color:var(--azul)}}
+.painel .item{transition:background .3s}
+.sugestoes button{animation:sobe .3s var(--suave) both}
+.sugestoes button:nth-child(2){animation-delay:.03s}.sugestoes button:nth-child(3){animation-delay:.06s}.sugestoes button:nth-child(4){animation-delay:.09s}.sugestoes button:nth-child(n+5){animation-delay:.12s}
+.grade .produto:nth-child(2){animation-delay:.04s}.grade .produto:nth-child(3){animation-delay:.08s}.grade .produto:nth-child(4){animation-delay:.12s}.grade .produto:nth-child(5){animation-delay:.16s}.grade .produto:nth-child(6){animation-delay:.2s}.grade .produto:nth-child(7){animation-delay:.24s}.grade .produto:nth-child(n+8){animation-delay:.28s}
+#bolsoValor.pula{animation:valorPula .35s var(--mola)}
+@keyframes valorPula{40%{transform:scale(1.12)}}
+#bolsoValor{display:inline-block;transform-origin:left bottom}
+.coracaozinho{position:fixed;z-index:120;color:#e5245a;font-size:14px;pointer-events:none}
+.seus .produto{animation:sobe .45s var(--suave) both}
+/* mapa */
+.mapa{position:relative;box-shadow:inset 0 0 0 1px var(--borda)}
+.mapa svg{cursor:default}
+.cam-mapa{transition:transform 1s var(--suave)}
+.mapa .agua{animation:corre-agua 3s linear infinite}
+@keyframes corre-agua{to{stroke-dashoffset:-48}}
+.pino{cursor:pointer}
+.pino .pula{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s var(--mola)}
+.pino:hover .pula{transform:translateY(-5px) scale(1.06)}
+.pino.ativo .pula{animation:pinoPula .7s var(--mola)}
+@keyframes pinoPula{30%{transform:translateY(-14px) scale(1.1)}}
+.pino .casa-pino{opacity:0;transition:opacity .3s}
+.pino.ativo .casa-pino{opacity:1}
+.pino.ativo .miolo-pino{fill:var(--verde)!important;opacity:0}
+.pino .rotulo rect{transition:fill .3s}
+.pino .rotulo text{transition:fill .3s}
+.pino.ativo .rotulo rect{fill:var(--verde)}
+.pino.ativo .rotulo text{fill:#fff}
+.pino:hover:not(.ativo) .rotulo rect{fill:var(--gelo)}
+.dica-mapa{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;background:#fff;color:var(--azul);font-weight:700;font-size:14px;padding:8px 14px 8px 10px;border-radius:99px;box-shadow:0 8px 20px rgb(18 0 200/.12);transition:opacity .4s,transform .4s var(--suave);pointer-events:none}
+.dica-mapa svg{width:20px;height:20px;animation:toque 1.6s ease-in-out infinite}
+@keyframes toque{50%{transform:translateY(-3px) rotate(-8deg)}}
+.mapa.usado .dica-mapa{opacity:0;transform:translateY(-8px)}
+.lista-cid button{display:inline-flex;align-items:center;gap:7px}
+.lista-cid button svg{width:16px;height:16px;color:var(--azul);transition:color .2s}
+.lista-cid button[aria-pressed=true] svg{color:#fff}
+.rot-ficha{font-size:13px;font-weight:700;color:var(--verde2);display:flex;align-items:center;gap:6px}
+.rot-ficha::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgb(19 163 92/.18)}
+.ficha dl>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-top:1px solid #dfe2f3}
+.ficha dl>div:first-child{border-top:0}
+.ficha dd a{color:var(--azul);font-weight:700}
+.via-central{margin:0;font-size:13.5px;color:var(--mudo)}
+@media(max-width:520px){.ficha dl>div{grid-template-columns:1fr;gap:2px}.dica-mapa{font-size:12.5px;left:10px;top:10px}}
 </style>
 </head>
 <body>
@@ -1497,17 +1581,28 @@ if (!LOJA.cidades.some(c => c.id === cidade)) cidade = LOJA.cidades[0].id;
   const rio = "M-10 210 C 80 190, 140 230, 230 200 S 380 170, 450 175 S 560 120, 620 110";
   const pc = Object.fromEntries(LOJA.cidades.map(c=>[c.id,c]));
   const curva = (a,b) => `M${a.x} ${a.y} Q ${(a.x+b.x)/2+20} ${(a.y+b.y)/2-20} ${b.x} ${b.y}`;
-  let m = `<rect width="600" height="440" fill="#f3f4ff"/>` + [[90,80,120],[420,300,140],[520,380,90],[60,380,110],[300,40,90]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e6e8ff"/>`).join("")
-    + `<path d="${rio}" stroke="#d3daf7" stroke-width="22" fill="none" stroke-linecap="round"/><path d="${rio}" stroke="#a3b2f2" stroke-width="6" fill="none" stroke-linecap="round"/>`
-    + `<text x="300" y="226" font-family="Figtree,sans-serif" font-size="12" fill="#6b70a8" transform="rotate(-6 300 226)">rio Paraíba do Sul</text>`
-    + [["vassouras","paty"],["paty","miguel"],["vassouras","rioflores"],["rioflores","paraiba"],["paty","paraiba"],["vassouras","miguel"]].filter(([a,b])=>pc[a]&&pc[b]).map(([a,b])=>`<path d="${curva(pc[a],pc[b])}" stroke="#fff" stroke-width="7" fill="none"/><path d="${curva(pc[a],pc[b])}" stroke="#c9cce0" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`).join("")
-    + LOJA.cidades.map((c,i) => `<g class="pino" data-cid="${esc(c.id)}" tabindex="0" role="button" aria-label="Loja de ${esc(c.nome)}">
-      <circle class="pulso" cx="${c.x}" cy="${c.y}" r="22" fill="#13a35c"/><ellipse cx="${c.x}" cy="${c.y}" rx="9" ry="3.5" fill="#0d0d2b" opacity=".2"/>
-      <g class="cai" style="animation-delay:${.15+i*.14}s"><path class="gota" d="M${c.x} ${c.y}c-4-8-18-18-18-32a18 18 0 0 1 36 0c0 14-14 24-18 32z" fill="#fff" stroke="#c3c7e4" stroke-width="1.5"/><circle class="miolo-pino" cx="${c.x}" cy="${c.y-32}" r="7" fill="#c3c7e4"/>
-      <text x="${c.x}" y="${c.y+22}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#0d0d2b" stroke="#f3f4ff" stroke-width="4" paint-order="stroke">${esc(c.nome)}</text></g></g>`).join("")
-    + `<text x="584" y="428" text-anchor="end" font-family="Figtree,sans-serif" font-size="12" fill="#6b70a8">Mapa ilustrativo</text>`;
-  $("#mapa").innerHTML = `<svg viewBox="0 0 600 440" role="img" aria-label="Mapa ilustrativo das lojas">${m}</svg>`;
-  $("#listaCid").innerHTML = LOJA.cidades.map(c => `<button type="button" data-cid="${esc(c.id)}" aria-pressed="false">${esc(c.nome)}</button>`).join("");
+  const arvore = (x,y,e=1) => `<g transform="translate(${x} ${y}) scale(${e})"><rect x="-1.5" y="0" width="3" height="8" fill="#8a6a3c"/><circle cy="-4" r="8" fill="#3ccf7e"/><circle cx="-5" cy="0" r="6" fill="#2fbf6f"/><circle cx="5" cy="0" r="6" fill="#34c774"/></g>`;
+  const casinha = (x,y) => `<g transform="translate(${x} ${y})"><path d="M0 8L9 1l9 7v10H0z" fill="#fff"/><rect x="7" y="11" width="4" height="7" fill="#c9ccff"/><path d="M-1.5 8.5L9 0l10.5 8.5" fill="none" stroke="#b9bde6" stroke-width="2" stroke-linejoin="round"/></g>`;
+  let m = `<defs><linearGradient id="terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f6ff"/><stop offset="1" stop-color="#eceeff"/></linearGradient>
+      <filter id="sombraPino" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0d0d2b" flood-opacity=".18"/></filter></defs>
+    <g class="cam-mapa"><rect x="-60" y="-60" width="720" height="560" fill="url(#terra)"/>`
+    + [[90,80,120,"#e4e7ff"],[420,300,140,"#e4e7ff"],[520,380,90,"#e1f5e9"],[60,380,110,"#e1f5e9"],[300,40,90,"#e1f5e9"],[560,40,70,"#e4e7ff"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")
+    + `<path d="${rio}" stroke="#d3daf7" stroke-width="24" fill="none" stroke-linecap="round"/><path class="agua" d="${rio}" stroke="#a3b2f2" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="14 10"/>`
+    + `<text x="300" y="226" font-family="Figtree,sans-serif" font-size="12" font-style="italic" fill="#6b70a8" transform="rotate(-6 300 226)">rio Paraíba do Sul</text>`
+    + [["vassouras","paty"],["paty","miguel"],["vassouras","rioflores"],["rioflores","paraiba"],["paty","paraiba"],["vassouras","miguel"]].filter(([a,b])=>pc[a]&&pc[b]).map(([a,b])=>`<path d="${curva(pc[a],pc[b])}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${curva(pc[a],pc[b])}" stroke="#cfd2ea" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`).join("")
+    + [[60,140,1.1],[82,152,.9],[540,250,1],[560,262,.8],[330,90,.9],[120,400,1],[500,410,.9],[200,60,.8],[440,60,1]].map(([x,y,e])=>arvore(x,y,e)).join("")
+    + [[200,170],[520,200],[320,280],[90,250]].map(([x,y])=>casinha(x,y)).join("")
+    + LOJA.cidades.map((c,i) => { const w = c.nome.length * 7.6 + 26;
+      return `<g class="pino" data-cid="${esc(c.id)}" tabindex="0" role="button" aria-label="Ver a loja de ${esc(c.nome)}">
+      <circle class="pulso" cx="${c.x}" cy="${c.y}" r="22" fill="#13a35c"/><ellipse cx="${c.x}" cy="${c.y}" rx="10" ry="3.5" fill="#0d0d2b" opacity=".18"/>
+      <g class="cai" style="animation-delay:${.15+i*.14}s"><g class="pula"><path class="gota" d="M${c.x} ${c.y}c-4-8-18-18-18-32a18 18 0 0 1 36 0c0 14-14 24-18 32z" fill="#fff" stroke="#c3c7e4" stroke-width="1.5" filter="url(#sombraPino)"/><circle class="miolo-pino" cx="${c.x}" cy="${c.y-32}" r="7" fill="#c3c7e4"/>
+        <path class="casa-pino" d="M${c.x-6} ${c.y-30}l6-5 6 5v5h-12z" fill="#fff"/></g>
+      <g class="rotulo"><rect x="${c.x-w/2}" y="${c.y+8}" width="${w}" height="26" rx="13" fill="#fff" filter="url(#sombraPino)"/><text x="${c.x}" y="${c.y+25.5}" text-anchor="middle" font-family="'Bricolage Grotesque',Figtree,sans-serif" font-weight="700" font-size="13.5" fill="#0d0d2b">${esc(c.nome)}</text></g></g></g>`; }).join("")
+    + `</g><g transform="translate(560 44)" opacity=".8"><circle r="20" fill="#fff"/><path d="M0-14l5 14H-5z" fill="#1200c8"/><path d="M0 14l5-14H-5z" fill="#c3c7e4"/><text y="-23" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="10" fill="#6b70a8">N</text></g>`
+    + `<text x="584" y="430" text-anchor="end" font-family="Figtree,sans-serif" font-size="11.5" fill="#6b70a8">Mapa ilustrativo</text>`;
+  $("#mapa").innerHTML = `<svg viewBox="0 0 600 440" role="img" aria-label="Mapa ilustrativo das lojas">${m}</svg><span class="dica-mapa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg>Toque numa cidade</span>`;
+  const pin = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>`;
+  $("#listaCid").innerHTML = LOJA.cidades.map(c => `<button type="button" data-cid="${esc(c.id)}" aria-pressed="false">${pin}${esc(c.nome)}</button>`).join("");
   $("#cliCidade").innerHTML = LOJA.cidades.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("");
   $("#rodapeCid").innerHTML = LOJA.cidades.map(c => `<li><a href="#lojas" data-cid="${esc(c.id)}">${esc(c.nome)}</a></li>`).join("");
 }
@@ -1517,10 +1612,15 @@ function mostrarCidade(id, animar){
   $$("#mapa .pino").forEach(g => g.classList.toggle("ativo", g.dataset.cid === id));
   $$("#listaCid button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cid === id));
   const f = $("#ficha");
-  f.innerHTML = `<h3>${esc(c.nome)}</h3><dl><div><dt>Endereço</dt><dd>${esc(c.endereco)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${LOJA.nome} ${c.nome} RJ`)}" target="_blank" rel="noopener">ver no mapa</a></dd></div><div><dt>Horário</dt><dd>${esc(c.horario)}</dd></div><div><dt>WhatsApp</dt><dd>${c.telefone ? esc(c.telefone) : `Pela central de atendimento, ${esc(LOJA.telefoneCentral||"")}`}</dd></div></dl>
-    <a class="botao zap" href="${zapUrl(`Olá, ${LOJA.nome} de ${c.nome}! Vim pelo site.`, zapCid(c))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Falar com a loja de ${esc(c.nome)}</a>`;
+  f.innerHTML = `<span class="rot-ficha">Loja Novacasa</span><h3>${esc(c.nome)}</h3><dl><div><dt>Endereço</dt><dd>${esc(c.endereco)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${LOJA.nome} ${c.nome} RJ`)}" target="_blank" rel="noopener">abrir no Google Maps</a></dd></div><div><dt>Horário</dt><dd>${esc(c.horario)}</dd></div><div><dt>WhatsApp</dt><dd>${c.telefone ? esc(c.telefone) : `Pela central de atendimento, ${esc(LOJA.telefoneCentral||"")}`}</dd></div></dl>
+    <a class="botao zap" href="${zapUrl(`Olá, ${LOJA.nome} de ${c.nome}! Vim pelo site.`, zapCid(c))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Falar com a loja de ${esc(c.nome)}</a>${c.telefone ? "" : `<p class="via-central">Esta loja atende pelo WhatsApp da central.</p>`}`;
   if (animar && !calmo) { f.classList.remove("troca"); void f.offsetWidth; f.classList.add("troca"); }
   $("#cliCidade").value = id;
+  // o mapa aproxima e centraliza a cidade escolhida
+  const cam = $("#mapa .cam-mapa");
+  if (cam && animar) { const e = 1.12, tx = Math.min(0, Math.max(600 - 600 * e, 300 - c.x * e)), ty = Math.min(0, Math.max(440 - 440 * e, 230 - c.y * e));
+    cam.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${e})`; }
+  if (animar) $("#mapa").classList.add("usado");
 }
 document.addEventListener("click", e => { const g = e.target.closest("[data-cid]"); if (g && !g.matches("option")) mostrarCidade(g.dataset.cid, true); });
 $("#mapa").addEventListener("keydown", e => { const g = e.target.closest("[data-cid]"); if (g && (e.key==="Enter"||e.key===" ")) { e.preventDefault(); mostrarCidade(g.dataset.cid, true); } });
@@ -1691,6 +1791,37 @@ function barraPed(qtd, total){
 }
 $("#bpAbrir").addEventListener("click", abrirPedido);
 barraPed(pedido.reduce((s,i)=>s+i.qtd,0), pedido.reduce((s,i)=>s+i.qtd*porId[i.id].preco,0));
+
+/* ---------- acabamento: animações nas funções do site ---------- */
+{
+  // itens novos ou com quantidade trocada piscam na lista do pedido
+  let antes = null;
+  new MutationObserver(() => { const agora = {};
+    [...$("#itens").querySelectorAll(".item")].forEach((el, k) => { const i = pedido[k]; if (!i) return; const ch = chave(i); agora[ch] = i.qtd;
+      if (antes && antes[ch] === undefined) el.classList.add("novo"); else if (antes && antes[ch] !== i.qtd) el.classList.add("mudou"); });
+    antes = agora; }).observe($("#itens"), { childList: true });
+  // o total conta até o valor novo
+  const contar = (el, para) => { if (!el) return; const de = +(el.dataset.v || para); el.dataset.v = para;
+    if (calmo || de === para) { el.textContent = fmt(para); return; }
+    const t0 = performance.now(), d = 520; cancelAnimationFrame(el._r);
+    const passo = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(de + (para - de) * e); if (k < 1) el._r = requestAnimationFrame(passo); };
+    el._r = requestAnimationFrame(passo); };
+  const barraOrig = barraPed;
+  barraPed = (qtd, total) => { barraOrig(qtd, total); contar($("#total"), total); contar($("#bpTotal"), total); };
+  const tot = pedido.reduce((s,i)=>s+i.qtd*porId[i.id].preco,0); $("#total").dataset.v = tot; $("#bpTotal").dataset.v = tot;
+  // simulador: o valor pula a cada passo
+  const out = $("#bolsoValor");
+  if (out) $("#bolsoRange").addEventListener("input", () => { out.classList.remove("pula"); void out.offsetWidth; out.classList.add("pula"); });
+  // favoritos: coraçõezinhos saem do botão
+  const favOrig = alternarFav;
+  alternarFav = id => { favOrig(id); if (calmo || !favs.has(id)) return;
+    $$(`[data-fav="${CSS.escape(id)}"]`).forEach(b => { const r = b.getBoundingClientRect(); if (!r.width) return;
+      for (let i = 0; i < 7; i++) { const c = document.createElement("span"), a = -Math.PI / 2 + (i - 3) * .45, d = 34 + Math.random() * 18;
+        c.className = "coracaozinho"; c.textContent = "♥"; c.style.left = (r.left + r.width / 2) + "px"; c.style.top = (r.top + r.height / 2) + "px"; document.body.appendChild(c);
+        c.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(1)`, opacity: 0 }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => c.remove(); } }); };
+  // ícone do pedido balança quando muda a quantidade no topo do celular
+  const cont = $("#contador"); new MutationObserver(() => { if (calmo) return; cont.animate([{ transform: "scale(1)" }, { transform: "scale(1.45)" }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.34,1.56,.64,1)" }); }).observe(cont, { childList: true });
+}
 { const m = location.hash.match(/^#produto=(.+)$/); if (m) { const id = decodeURIComponent(m[1]); const abrir = () => porId[id] && abrirProduto(id); if (document.body.classList.contains("esperando")) addEventListener("novacasa:entrou", abrir, { once:true }); else abrir(); } }
 /* ---------- barra de progresso e menu que acompanha a rolagem ---------- */
 {
