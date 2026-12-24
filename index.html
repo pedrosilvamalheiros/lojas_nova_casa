@@ -809,12 +809,102 @@ main>section.faixa.como{background:radial-gradient(70% 120% at 0% 100%,#2a1cf0 0
 footer{margin:14px clamp(8px,1.2vw,18px) clamp(8px,1.2vw,18px);border-radius:var(--raio);background:linear-gradient(90deg,#3b2cff,#5ee7ff,#ffe45c,#2be05a) top/100% 5px no-repeat,var(--noite)}
 footer h4{font-family:var(--tit);letter-spacing:-.01em}
 @media(max-width:600px){:root{--raio:28px}main>section.faixa{margin-top:10px}}
+
+/* ===== abertura de clique: a entrega chegando ===== */
+.esperando .hero *,.esperando .hero{animation-play-state:paused!important}
+body.na-chegada{overflow:hidden}
+.chegada{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(80% 60% at 50% 0%,#4b3fff 0%,transparent 70%),linear-gradient(180deg,#3a2cff 0%,#2716f2 55%,#1b0bdc 100%);--cg-estrada:clamp(140px,21vh,210px);transition:opacity .7s ease,visibility .7s}
+.chegada.fim{opacity:0;visibility:hidden}
+.cg-sol{position:absolute;right:12%;top:13%;width:clamp(62px,7vw,104px);aspect-ratio:1;border-radius:50%;cursor:pointer;background:radial-gradient(circle,#fff6c4 0 34%,#ffe45c 35% 52%,rgb(255 228 92/.25) 53%,transparent 70%);animation:solPulsa 5s ease-in-out infinite}
+.chegada .nuvem{position:absolute;height:clamp(26px,3vw,40px);border-radius:99px;background:rgb(255 255 255/.15);animation:nuvemC linear infinite}
+.chegada .nuvem::before,.chegada .nuvem::after{content:"";position:absolute;bottom:40%;border-radius:50%;background:inherit}
+.chegada .nuvem::before{left:18%;width:42%;aspect-ratio:1}.chegada .nuvem::after{left:46%;width:30%;aspect-ratio:1}
+.chegada .nuvem.n1{width:180px;top:30%;left:0;animation-duration:60s}
+.chegada .nuvem.n2{width:120px;top:44%;left:0;animation-duration:80s;animation-delay:-40s}
+.chegada .nuvem.n3{width:150px;top:8%;left:0;animation-duration:100s;animation-delay:-70s}
+@keyframes nuvemC{from{translate:-220px 0}to{translate:110vw 0}}
+.cg-topo{position:absolute;left:50%;top:clamp(36px,9vh,96px);translate:-50% 0;width:min(92vw,680px);text-align:center;color:#fff;pointer-events:none}
+.cg-topo img{width:min(400px,72vw);height:auto;margin:0 auto;filter:drop-shadow(0 14px 22px rgb(4 0 70/.45));animation:sobe .9s .15s var(--suave) both}
+.cg-topo p{font:800 clamp(28px,3.6vw,48px)/1.02 var(--tit);letter-spacing:-.04em;margin:20px 0 0;animation:sobe .9s .45s var(--suave) both}
+.cg-topo small{display:block;margin-top:10px;font:italic 800 clamp(21px,2.3vw,30px)/1 "Barlow Condensed",sans-serif;color:var(--neon);animation:sobe .9s .65s var(--suave) both}
+.cg-morros{position:absolute;left:0;right:0;bottom:calc(var(--cg-estrada) - 2px);height:clamp(120px,24vh,240px)}
+.cg-morros svg{display:block;width:100%;height:100%}
+.cg-estrada{position:absolute;left:0;right:0;bottom:0;height:var(--cg-estrada);background:linear-gradient(#0d0a6e,#07005a);border-top:6px solid #2a1cf0}
+.cg-estrada::before{content:"";position:absolute;left:0;right:0;top:30%;height:6px;background:repeating-linear-gradient(90deg,rgb(255 255 255/.75) 0 44px,transparent 44px 92px)}
+.cg-cam{position:absolute;left:50%;bottom:calc(var(--cg-estrada)*.56);width:min(680px,88vw,72vh);translate:-50% 0;border:0;background:none;padding:0;cursor:pointer;animation:camChegaC 2s .3s cubic-bezier(.2,.75,.25,1) both;-webkit-tap-highlight-color:transparent}
+.cg-cam:hover .cg-sai{transform:translateY(-4px)}
+.cg-sai{display:block;transition:transform .3s var(--mola)}
+.cg-cam svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes camChegaC{from{transform:translateX(-120vw)}}
+.cg-cam .roda{transform-box:fill-box;transform-origin:center;animation:rodaGira 2s .3s cubic-bezier(.2,.75,.25,1) both}
+.cg-cam .cm-corpo{animation:sacode .16s .3s 12 ease-in-out}
+.cg-cam .cm-rampa{transform-box:view-box;transform-origin:24px 236px;transition:transform .6s var(--suave)}
+.chegada.aberta .cm-rampa{transform:rotate(-104deg)}
+.chegada.saindo .cm-rampa{transform:none;transition-duration:.25s}
+.chegada.saindo .cg-sai{transform:translateX(130vw)!important;transition:transform 1.3s cubic-bezier(.55,0,.8,.4)}
+.chegada.saindo .cg-cam .roda{animation:rodaSai 1.3s cubic-bezier(.55,0,.8,.4) both}
+@keyframes rodaSai{to{transform:rotate(1200deg)}}
+.cg-acao{position:absolute;left:50%;bottom:clamp(10px,2vh,20px);translate:-50% 0;display:grid;justify-items:center;gap:8px;color:#dcdaff;font-weight:600;font-size:14.5px;animation:sobe .8s 2.1s var(--suave) both;transition:opacity .3s}
+.cg-acao .botao{background:#fff;border-color:#fff;color:var(--azul);min-height:56px;padding:0 34px;font-size:17px;box-shadow:0 0 0 0 rgb(255 255 255/.5);animation:chama 2s 3s infinite}
+@keyframes chama{0%{box-shadow:0 0 0 0 rgb(255 255 255/.5)}70%,100%{box-shadow:0 0 0 18px rgb(255 255 255/0)}}
+.cg-pular{position:absolute;top:16px;right:16px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.1);color:#fff;font-weight:700;cursor:pointer;transition:opacity .3s}
+.cg-pular:hover{background:rgb(255 255 255/.2)}
+.chegada.aberta .cg-acao,.chegada.aberta .cg-pular{opacity:0;pointer-events:none}
+.cg-prod{position:absolute;left:0;top:0;width:var(--t,100px);height:var(--t,100px);margin:calc(var(--t,100px)/-2) 0 0 calc(var(--t,100px)/-2);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 22px 46px rgb(4 0 70/.38);opacity:0;pointer-events:none}
+.cg-prod svg{width:84%}
+.chegada.saindo .cg-prod{transition:translate 1s ease-in;translate:0 -16vh}
+@media(max-width:600px){.cg-sol{right:8%;top:44%}.cg-topo{top:12vh}.cg-cam{width:84vw}.cg-acao .botao{min-height:52px;font-size:16px}}
+@media(max-height:620px){.cg-topo p{font-size:26px;margin-top:10px}.cg-topo img{width:300px}}
+/* topo sem o caminhão: a oferta da semana em destaque */
+.vitrine{aspect-ratio:auto!important;height:auto!important;background:none;box-shadow:none;overflow:visible;display:grid;place-items:center;padding:20px 0}
+.vitrine::before{content:"";position:absolute;width:min(360px,80%);height:84%;border-radius:30px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.2);transform:rotate(-7deg) translateX(-26px)}
+.vitrine::after{content:"";position:absolute;width:min(360px,80%);height:84%;border-radius:30px;background:rgb(255 255 255/.07);transform:rotate(6deg) translateX(30px)}
+.oferta-semana{position:relative!important;inset:auto!important;width:min(380px,100%)!important;z-index:1;animation:none;padding:12px 12px 16px;border-radius:30px}
+.oferta-semana .im{aspect-ratio:4/3}
+.oferta-semana h3{font-size:19px}
+.oferta-semana .vista{font-size:36px}
+.oferta-semana .botao{min-height:48px;font-size:15.5px}
+@media(max-width:560px){.vitrine::before,.vitrine::after{display:none}.vitrine{padding:4px 0 0}.oferta-semana{display:grid!important}.oferta-semana .im{aspect-ratio:1}.oferta-semana h3{font-size:15px}.oferta-semana .vista{font-size:25px}.oferta-semana .botao{min-height:40px;font-size:14.5px}}
 </style>
 </head>
 <body>
 
 
 
+<script>if(!sessionStorage.getItem("novacasa-chegada")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("esperando","na-chegada")</script>
+<div class="chegada" id="chegada" role="dialog" aria-modal="true" aria-label="Abertura: a entrega da Lojas Novacasa">
+  <span class="cg-sol" id="cgSol"></span><span class="nuvem n1"></span><span class="nuvem n2"></span><span class="nuvem n3"></span>
+  <div class="cg-topo"><img src="marca/logo-branco.svg" alt="Lojas Novacasa – Móveis &amp; Eletro" width="618" height="165"><p>Sua casa nova está chegando</p><small id="cgFrase">Móveis, eletro e celulares em até 24x</small></div>
+  <div class="cg-morros" id="cgMorros"></div>
+  <div class="cg-estrada"></div>
+  <button class="cg-cam" type="button" aria-label="Abrir a entrega"><span class="cg-sai"><svg viewBox="0 0 640 300">
+      <ellipse cx="320" cy="290" rx="310" ry="10" fill="#000" opacity=".28"/>
+      <g class="cm-corpo">
+        <rect x="30" y="232" width="560" height="20" rx="8" fill="#0b0a3e"/>
+        <path d="M24 38a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v198H24z" fill="#fff"/>
+        <path d="M24 38a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v8H24z" fill="#e9ebff"/>
+        <image href="marca/logo-azul.svg" x="74" y="66" width="320" height="85"/>
+        <text x="234" y="178" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="21" fill="#1200c8">Entrega e montagem</text>
+        <rect x="24" y="196" width="420" height="6" fill="#2be05a"/>
+        <path d="M24 202h420v34H24z" fill="#1200c8"/>
+        <rect x="444" y="150" width="12" height="86" fill="#0b0a3e"/>
+        <path d="M456 236V94a16 16 0 0 1 16-16h66c11 0 20 5 26 14l40 64c5 7 7 15 7 23v57z" fill="#1200c8"/>
+        <path d="M474 98h60c7 0 12 3 15 9l30 50H474z" fill="#bfe9ff"/>
+        <path d="M494 104l-14 46M520 104l-14 46" stroke="#fff" stroke-width="6" opacity=".5"/>
+        <path d="M472 172h128" stroke="#0b0090" stroke-width="3"/>
+        <rect x="484" y="180" width="22" height="6" rx="3" fill="#dfe2ff"/>
+        <path d="M456 206h150v8H456z" fill="#fff" opacity=".9"/>
+        <rect x="598" y="186" width="14" height="18" rx="4" fill="#ffe45c"/>
+        <rect x="566" y="226" width="56" height="16" rx="6" fill="#0b0a3e"/>
+        <path d="M88 236a52 52 0 0 1 104 0M466 236a52 52 0 0 1 104 0" fill="#0b0a3e"/>
+      </g>
+      <g class="cm-rampa"><rect x="14" y="28" width="12" height="208" rx="4" fill="#dfe2f5"/><path d="M17 50v170" stroke="#b9bde0" stroke-width="2" stroke-dasharray="6 10"/></g>
+      <g class="roda"><circle cx="140" cy="250" r="34" fill="#14143c"/><circle cx="140" cy="250" r="16" fill="#dfe2f5"/><path d="M140 236v28M126 250h28" stroke="#14143c" stroke-width="4"/></g>
+      <g class="roda"><circle cx="518" cy="250" r="34" fill="#14143c"/><circle cx="518" cy="250" r="16" fill="#dfe2f5"/><path d="M518 236v28M504 250h28" stroke="#14143c" stroke-width="4"/></g>
+    </svg></span></button>
+  <div class="cg-acao"><button class="botao" type="button" id="cgAbrir">Abrir a entrega</button><span>ou toque no caminhão</span></div>
+  <button class="cg-pular" type="button" id="cgPular">Pular abertura</button>
+</div>
 <div class="avisos" id="avisos" aria-live="off"></div>
 
 <header class="topo" id="topo"><span class="progresso" id="progresso" aria-hidden="true"></span>
@@ -847,36 +937,6 @@ footer h4{font-family:var(--tit);letter-spacing:-.01em}
       <div class="atalhos entra" style="animation-delay:.45s" id="atalhos"></div>
     </div>
     <div class="vitrine entra" style="animation-delay:.2s">
-      <div class="vit-cena" aria-hidden="true">
-        <span class="vit-sol"></span><span class="nuvem n1"></span><span class="nuvem n2"></span>
-        <div class="vit-morros" id="vitMorros"></div>
-        <div class="vit-estrada"></div>
-        <div class="vit-cam"><svg viewBox="0 0 640 300">
-      <ellipse cx="320" cy="290" rx="310" ry="10" fill="#000" opacity=".28"/>
-      <g class="cm-corpo">
-        <rect x="30" y="232" width="560" height="20" rx="8" fill="#0b0a3e"/>
-        <path d="M24 38a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v198H24z" fill="#fff"/>
-        <path d="M24 38a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v8H24z" fill="#e9ebff"/>
-        <image href="marca/logo-azul.svg" x="74" y="66" width="320" height="85"/>
-        <text x="234" y="178" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="21" fill="#1200c8">Entrega e montagem</text>
-        <rect x="24" y="196" width="420" height="6" fill="#2be05a"/>
-        <path d="M24 202h420v34H24z" fill="#1200c8"/>
-        <rect x="444" y="150" width="12" height="86" fill="#0b0a3e"/>
-        <path d="M456 236V94a16 16 0 0 1 16-16h66c11 0 20 5 26 14l40 64c5 7 7 15 7 23v57z" fill="#1200c8"/>
-        <path d="M474 98h60c7 0 12 3 15 9l30 50H474z" fill="#bfe9ff"/>
-        <path d="M494 104l-14 46M520 104l-14 46" stroke="#fff" stroke-width="6" opacity=".5"/>
-        <path d="M472 172h128" stroke="#0b0090" stroke-width="3"/>
-        <rect x="484" y="180" width="22" height="6" rx="3" fill="#dfe2ff"/>
-        <path d="M456 206h150v8H456z" fill="#fff" opacity=".9"/>
-        <rect x="598" y="186" width="14" height="18" rx="4" fill="#ffe45c"/>
-        <rect x="566" y="226" width="56" height="16" rx="6" fill="#0b0a3e"/>
-        <path d="M88 236a52 52 0 0 1 104 0M466 236a52 52 0 0 1 104 0" fill="#0b0a3e"/>
-      </g>
-      <g class="cm-rampa"><rect x="14" y="28" width="12" height="208" rx="4" fill="#dfe2f5"/><path d="M17 50v170" stroke="#b9bde0" stroke-width="2" stroke-dasharray="6 10"/></g>
-      <g class="roda"><circle cx="140" cy="250" r="34" fill="#14143c"/><circle cx="140" cy="250" r="16" fill="#dfe2f5"/><path d="M140 236v28M126 250h28" stroke="#14143c" stroke-width="4"/></g>
-      <g class="roda"><circle cx="518" cy="250" r="34" fill="#14143c"/><circle cx="518" cy="250" r="16" fill="#dfe2f5"/><path d="M518 236v28M504 250h28" stroke="#14143c" stroke-width="4"/></g>
-    </svg></div>
-      </div>
       <article class="oferta-semana" id="ofertaSemana"></article>
     </div>
   </div>
@@ -1531,12 +1591,53 @@ $("#abrirPedido").addEventListener("click", abrirPedido);
 $("#fecharPedido").addEventListener("click", fecharPedido);
 $("#fundoPedido").addEventListener("click", fecharPedido);
 mostrarCidade(cidade, false);
-/* ---------- topo de vendas: a vitrine com o caminhão e a maior oferta da semana ---------- */
+
+/* ---------- abertura de clique: o caminhão chega, o cliente abre a entrega e entra na loja ---------- */
 {
-  $("#vitMorros").innerHTML = `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 110C70 70 140 60 220 85S380 50 460 70s100 20 140 0V200H0z" fill="#4b3fff" opacity=".6"/>
-    ${[[96,66],[136,60],[430,56],[470,62]].map(([x,y]) => `<g transform="translate(${x} ${y})"><path d="M0 16L13 4l13 12v18H0z" fill="#fff" opacity=".92"/><rect x="9" y="22" width="8" height="12" fill="#ffe45c"/><path d="M-2 17L13 2l15 15" fill="none" stroke="#c9ccff" stroke-width="3" stroke-linejoin="round"/></g>`).join("")}
-    <path d="M0 150C90 115 170 120 260 135S420 118 500 126s70 10 100-4V200H0z" fill="#1d0fe0"/></svg>`;
+  const cg = $("#chegada");
+  if (!document.body.classList.contains("na-chegada")) cg.remove();
+  else {
+    $("#cgFrase").textContent = `Móveis, eletro e celulares em até ${LOJA.parcelasCrediario}x`;
+    $("#cgMorros").innerHTML = `<svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 150C160 90 300 70 470 110S760 60 930 90s330 40 510 0V260H0z" fill="#4b3fff" opacity=".6"/>
+      ${[[250,96],[318,88],[1010,84],[1080,92],[1150,86]].map(([x,y]) => `<g transform="translate(${x} ${y})"><path d="M0 22L18 6l18 16v24H0z" fill="#fff" opacity=".92"/><rect x="13" y="30" width="10" height="16" fill="#ffe45c"/><path d="M-3 23L18 3l21 20" fill="none" stroke="#c9ccff" stroke-width="4" stroke-linejoin="round"/></g>`).join("")}
+      <path d="M0 200C200 140 380 150 560 175S900 150 1080 160s260 20 360-10V260H0z" fill="#1d0fe0"/></svg>`;
+    const ks = ["sofa", "tv", "geladeira", "cama", "fogao", "celular"];
+    cg.insertAdjacentHTML("beforeend", ks.map(k => `<span class="cg-prod" aria-hidden="true">${svgDesenho(k)}</span>`).join(""));
+    let foi = false, auto = 0;
+    const fim = () => {
+      if (cg.classList.contains("fim")) return;
+      cg.classList.add("fim"); document.body.classList.remove("na-chegada", "esperando");
+      try { sessionStorage.setItem("novacasa-chegada", "1"); } catch (e) {}
+      dispatchEvent(new Event("novacasa:entrou")); setTimeout(() => cg.remove(), 800);
+    };
+    const abrir = () => {
+      if (foi) return; foi = true; clearTimeout(auto);
+      cg.classList.add("aberta");
+      const r = cg.querySelector(".cg-cam svg").getBoundingClientRect(), W = innerWidth, H = innerHeight, cel = W < 700;
+      const sx = r.left + r.width * .03, sy = r.top + r.height * .5;
+      const alvos = cel ? [[.18,.46],[.82,.46],[.5,.52],[.3,.62],[.7,.62],[.5,.4]] : [[.13,.34],[.87,.3],[.1,.62],[.9,.6],[.3,.52],[.7,.5]];
+      [...cg.querySelectorAll(".cg-prod")].forEach((el, i) => {
+        const t = cel ? 78 : 124, [ax, ay] = alvos[i], ex = ax * W, ey = ay * H, mx = (sx + ex) / 2, my = Math.min(sy, ey) - H * .22;
+        el.style.setProperty("--t", t + "px");
+        el.animate([{ transform: `translate(${sx}px,${sy}px) scale(.2) rotate(-30deg)`, opacity: 0 },
+          { transform: `translate(${mx}px,${my}px) scale(.8) rotate(-10deg)`, opacity: 1, offset: .5 },
+          { transform: `translate(${ex}px,${ey}px) scale(1)`, opacity: 1 }], { duration: 900, delay: 450 + i * 120, easing: "cubic-bezier(.3,.7,.3,1)", fill: "forwards" });
+      });
+      setTimeout(() => cg.classList.add("saindo"), 1500);
+      setTimeout(fim, 2800);
+    };
+    auto = setTimeout(abrir, 9000);
+    cg.querySelector(".cg-cam").addEventListener("click", abrir);
+    $("#cgAbrir").addEventListener("click", abrir);
+    $("#cgPular").addEventListener("click", fim);
+    $("#cgSol").addEventListener("click", e => e.currentTarget.animate([{ transform: "scale(1)" }, { transform: "scale(1.3) rotate(90deg)" }, { transform: "scale(1)" }], { duration: 600, easing: "cubic-bezier(.34,1.56,.64,1)" }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("na-chegada")) fim(); });
+    setTimeout(() => { if (!foi) $("#cgAbrir").focus({ preventScroll: true }); }, 2300);
+  }
+}
+/* ---------- topo de vendas: a maior oferta da semana ---------- */
+{
   // a oferta com o maior desconto do festival vai na vitrine (preço real, do Instagram da loja)
   const top = P.filter(p => emOferta(p) && p.disponibilidade !== "nao").sort((a, b) => descPct(b) - descPct(a))[0];
   const box = $("#ofertaSemana");
