@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Nunito:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Barlow+Condensed:ital,wght@1,700;1,800&family=Nunito:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
   --azul:#1200c8;--azul2:#2a1cf0;--azul3:#4b3ff6;--marinho:#0a0080;--noite:#07005a;
@@ -35,7 +35,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:#fff;color:var(--tinta);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.travado{overflow:hidden}
-h1,h2,h3{font-family:Nunito,Figtree,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
 a{color:inherit}
 img{max-width:100%;display:block}
 button,input,select{font:inherit;color:inherit}
@@ -104,7 +104,7 @@ button,input,select{font:inherit;color:inherit}
 .sugestoes .mini svg{width:100%}.sugestoes .mini img{width:100%;height:100%;object-fit:cover}
 .sugestoes b{display:block;font-weight:600;font-size:15px;line-height:1.3}
 .sugestoes small{color:var(--mudo);font-size:13px}
-.sugestoes .val{font:800 15px Nunito,sans-serif;color:var(--azul)}
+.sugestoes .val{font:800 15px "Bricolage Grotesque",sans-serif;color:var(--azul)}
 .sugestoes mark{background:none;color:var(--azul);font-weight:800}
 .sugestoes .todos{display:block;text-align:center;font-weight:700;color:var(--azul);padding:12px}
 .sugestoes .nada{padding:18px;color:var(--mudo);text-align:center}
@@ -169,7 +169,7 @@ button,input,select{font:inherit;color:inherit}
 .confianca li+li{border-left:1px solid var(--linha)}
 .confianca i{flex:none;width:50px;height:50px;border-radius:14px;background:var(--gelo);display:grid;place-items:center;color:var(--azul)}
 .confianca i svg{width:26px;height:26px}
-.confianca b{display:block;font:800 16.5px/1.25 Nunito,sans-serif}
+.confianca b{display:block;font:800 16.5px/1.25 "Bricolage Grotesque",sans-serif}
 .confianca small{color:var(--mudo);font-size:14px;line-height:1.35;display:block}
 @media(max-width:980px){.confianca ul{grid-template-columns:1fr 1fr}.confianca li:nth-child(3){border-left:0}.confianca li:nth-child(n+3){border-top:1px solid var(--linha)}}
 @media(max-width:520px){.confianca ul{grid-template-columns:1fr}.confianca li+li{border-left:0;border-top:1px solid var(--linha)}}
@@ -179,7 +179,7 @@ button,input,select{font:inherit;color:inherit}
 .cat{position:relative;border:0;border-radius:22px;background:var(--gelo);padding:20px 16px 18px;cursor:pointer;text-align:center;overflow:hidden;transition:transform .35s var(--suave),box-shadow .35s,background .3s}
 .cat::before{content:"";position:absolute;left:50%;top:44%;width:76%;aspect-ratio:1;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(.9);transition:transform .45s var(--mola),background .3s}
 .cat svg{position:relative;width:100%;transition:transform .45s var(--mola)}
-.cat b{position:relative;display:block;font:800 18px Nunito,sans-serif;margin-top:8px}
+.cat b{position:relative;display:block;font:800 18px "Bricolage Grotesque",sans-serif;margin-top:8px}
 .cat small{position:relative;color:var(--mudo);font-size:14px}
 .cat:hover{transform:translateY(-6px);box-shadow:var(--sombra2);background:var(--azul);color:#fff}
 .cat:hover small{color:#dcdaff}
@@ -193,12 +193,12 @@ button,input,select{font:inherit;color:inherit}
 .ofertas::after{content:"";position:absolute;right:-200px;top:-260px;width:700px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(75 63 246/.45),transparent 65%);pointer-events:none}
 .ofertas .miolo{position:relative;z-index:1}
 .ofertas .titulo{color:#fff}
-.festival{font:italic 800 clamp(46px,6.4vw,84px)/.86 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--neon);text-shadow:0 4px 0 rgb(4 0 70/.35)}
+.festival{font:italic 800 clamp(46px,6.4vw,84px)/.86 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--neon);text-shadow:0 4px 0 rgb(4 0 70/.35)}
 .festival span{display:block}
 .festival span:first-child{color:#fff}
 .ofertas .preco{margin:auto -18px 0;padding:12px 18px 14px;background:linear-gradient(120deg,var(--azul),#2a1cf0);color:#fff}
 .ofertas .preco .de{color:#cfccff}
-.ofertas .preco .vista{font:italic 800 42px/1 "Barlow Condensed",Nunito,sans-serif;color:var(--neon)}
+.ofertas .preco .vista{font:italic 800 42px/1 "Barlow Condensed",sans-serif;color:var(--neon)}
 .ofertas .preco .vista small{font-style:normal;color:#dcdaff}
 .ofertas .preco .parc{color:#fff;font-weight:600}
 .ofertas .produto .corpo{padding-bottom:0}
@@ -211,7 +211,7 @@ button,input,select{font:inherit;color:inherit}
 .ofertas .sub{color:#c7c5f2}
 .relogio{display:flex;gap:8px;align-items:center}
 .relogio div{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);border-radius:14px;min-width:68px;padding:10px 8px;text-align:center}
-.relogio b{display:block;font:900 28px/1 Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.relogio b{display:block;font:900 28px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
 .relogio small{font-size:12px;color:#c7c5f2}
 .trilho-wrap{position:relative}
 .trilho{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,calc((100% - 66px)/4));gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
@@ -240,11 +240,11 @@ button,input,select{font:inherit;color:inherit}
 .etiq.nao{background:#fbe1e2;color:var(--alerta)}
 .produto .corpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
 .produto .cat-nome{font-size:13px;color:var(--mudo);font-weight:600}
-.produto h3{font:800 17.5px/1.3 Nunito,sans-serif}
+.produto h3{font:800 17.5px/1.3 "Bricolage Grotesque",sans-serif}
 .produto .det{color:var(--mudo);font-size:14px;margin:2px 0 0}
 .preco{margin-top:auto;padding-top:14px}
 .preco .de{font-size:14px;color:var(--mudo);text-decoration:line-through}
-.preco .vista{font:900 26px/1.1 Nunito,sans-serif;color:var(--tinta)}
+.preco .vista{font:900 26px/1.1 "Bricolage Grotesque",sans-serif;color:var(--tinta)}
 .preco .vista small{font:500 13px Figtree,sans-serif;color:var(--mudo);margin-left:6px}
 .preco .parc{font-size:14.5px;color:var(--verde2);font-weight:700}
 .produto .acoes{display:flex;gap:8px;margin-top:14px}
@@ -271,7 +271,7 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .grade .produto{animation:mostra .5s var(--suave) both}
 @keyframes mostra{from{opacity:0;transform:translateY(18px)}}
 .vazio{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--mudo);background:var(--gelo);border-radius:22px}
-.vazio b{display:block;font:800 20px Nunito,sans-serif;color:var(--tinta);margin-bottom:6px}
+.vazio b{display:block;font:800 20px "Bricolage Grotesque",sans-serif;color:var(--tinta);margin-bottom:6px}
 .filtro-ativo{display:none;align-items:center;gap:10px;margin:-8px 0 18px;color:var(--mudo)}
 .filtro-ativo.on{display:flex}
 .filtro-ativo button{border:0;background:var(--gelo);color:var(--azul);font-weight:700;border-radius:99px;padding:6px 12px;cursor:pointer}
@@ -310,7 +310,7 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .itens-combo .n{flex:1;line-height:1.3}
 .itens-combo .v{font-weight:700;color:#dcdaff;font-size:14px;white-space:nowrap}
 .combo .de{margin-top:auto;padding-top:18px;font-size:15px;color:#c9c6ff;text-decoration:line-through}
-.combo .por{font:900 36px/1 Nunito,sans-serif}
+.combo .por{font:900 36px/1 "Bricolage Grotesque",sans-serif}
 .combo .eco{align-self:flex-start;background:#fff;color:var(--azul);font-weight:800;font-size:14px;padding:5px 12px;border-radius:8px;margin-top:6px}
 .combo .botao{margin-top:16px}
 .combo.troca>*{animation:sobe .5s var(--suave) both}
@@ -323,7 +323,7 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .selo-grande .anel{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--gelo2);animation:gira 40s linear infinite}
 .selo-grande .disco{width:72%;aspect-ratio:1;border-radius:50%;background:var(--azul);display:grid;place-items:center;text-align:center;color:#fff;box-shadow:0 30px 60px rgb(18 0 200/.3)}
 .selo-grande .disco svg{width:64px;height:64px;margin:0 auto 8px}
-.selo-grande .disco b{display:block;font:900 26px/1.1 Nunito,sans-serif}
+.selo-grande .disco b{display:block;font:900 26px/1.1 "Bricolage Grotesque",sans-serif}
 .selo-grande .disco small{color:#dcdaff}
 .selo-grande .mini-selo{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--sombra2);padding:10px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;animation:boia 5s ease-in-out infinite;--r:0deg}
 .selo-grande .mini-selo i{width:32px;height:32px;border-radius:10px;background:var(--gelo);display:grid;place-items:center;color:var(--azul)}
@@ -352,7 +352,7 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .passos::before{content:"";position:absolute;left:30px;right:30px;top:30px;border-top:2px dashed rgb(255 255 255/.35);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--suave)}
 .como.visto .passos::before{transform:scaleX(1)}
 .passos li{counter-increment:p}
-.passos li::before{content:counter(p);display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#fff;color:var(--azul);font:900 28px/1 Nunito,sans-serif;margin-bottom:18px;position:relative;transform:scale(0) rotate(-20deg);transition:transform .6s var(--mola)}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#fff;color:var(--azul);font:900 28px/1 "Bricolage Grotesque",sans-serif;margin-bottom:18px;position:relative;transform:scale(0) rotate(-20deg);transition:transform .6s var(--mola)}
 .como.visto .passos li::before{transform:none}
 .como.visto .passos li:nth-child(2)::before{transition-delay:.4s}
 .como.visto .passos li:nth-child(3)::before{transition-delay:.8s}
@@ -394,7 +394,7 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 .duvidas .miolo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
 .faq{background:#fff;border-radius:24px;padding:8px 28px;box-shadow:var(--sombra)}
 .faq details+details{border-top:1px solid var(--linha)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:800 18px/1.3 Nunito,sans-serif}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:800 18px/1.3 "Bricolage Grotesque",sans-serif}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--gelo);position:relative;transition:transform .35s var(--mola),background .2s}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:10px;right:10px;top:16px;height:2.5px;border-radius:2px;background:var(--azul)}
@@ -408,7 +408,7 @@ select.ordem{min-height:44px;padding:0 12px;border:1px solid var(--linha);border
 footer{background:var(--noite);color:#c7c5f2;padding:64px max(5vw,18px) 28px;font-size:15px}
 footer .miolo{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:32px}
 footer .logo-rodape{width:230px;height:auto;margin-bottom:18px}
-footer h4{color:#fff;font:800 16px Nunito,sans-serif;margin:0 0 12px}
+footer h4{color:#fff;font:800 16px "Bricolage Grotesque",sans-serif;margin:0 0 12px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:#fff;text-decoration:none}
 footer a:hover{text-decoration:underline}
@@ -431,7 +431,7 @@ footer a:hover{text-decoration:underline}
 .bolso-ctrl::before{content:"";position:absolute;right:-60px;top:-90px;width:220px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(43 224 90/.18),transparent 70%)}
 .bolso-ctrl .rot-b{font-size:14px;font-weight:700;color:var(--mudo)}
 .bolso-valor{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px}
-.bolso-valor output{font:italic 800 64px/1 "Barlow Condensed",Nunito,sans-serif;color:var(--azul);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bolso-valor output{font:italic 800 64px/1 "Barlow Condensed",sans-serif;color:var(--azul);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .bolso-valor span{color:var(--mudo);font-weight:600}
 .faixa-range{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--azul),#2f2bff var(--p),var(--gelo2) var(--p));outline:none;cursor:pointer;margin:6px 0 16px}
 .faixa-range::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:7px solid var(--azul);box-shadow:0 6px 16px rgb(18 0 200/.35);transition:transform .2s var(--mola)}
@@ -441,15 +441,15 @@ footer a:hover{text-decoration:underline}
 .bolso-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bolso-chips button{border:1.5px solid var(--linha);background:#fff;border-radius:99px;min-height:40px;padding:0 16px;font-weight:700;color:var(--azul);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .bolso-chips button:hover,.bolso-chips button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
-.bolso-conta{font:800 20px Nunito,sans-serif;margin:0 0 18px;color:var(--tinta)}
+.bolso-conta{font:800 20px "Bricolage Grotesque",sans-serif;margin:0 0 18px;color:var(--tinta)}
 .bolso-conta b{color:var(--azul)}
 .bolso-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
 .mini-p{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linha);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:opacity .45s var(--suave),filter .45s,transform .45s var(--suave),box-shadow .3s,border-color .3s}
 .mini-p .im{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 30%,#fff 0,var(--gelo) 62%,#e9ebff 100%)}
 .mini-p .im svg{width:78%}.mini-p .im img{width:100%;height:100%;object-fit:cover}
 .mini-p .tx{padding:10px 12px 12px;display:grid;gap:2px}
-.mini-p .tx b{font:800 14px/1.25 Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
-.mini-p .pa{font:italic 800 22px/1 "Barlow Condensed",Nunito,sans-serif;color:var(--azul)}
+.mini-p .tx b{font:800 14px/1.25 "Bricolage Grotesque",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.mini-p .pa{font:italic 800 22px/1 "Barlow Condensed",sans-serif;color:var(--azul)}
 .mini-p .pa small{font:600 12px Figtree,sans-serif;color:var(--mudo);font-style:normal}
 .mini-p .vv{font-size:12.5px;color:var(--mudo)}
 .mini-p.cabe{border-color:transparent;box-shadow:0 0 0 2px var(--neon),var(--sombra)}
@@ -493,7 +493,7 @@ footer a:hover{text-decoration:underline}
 .mandar svg{width:18px;height:18px}
 .mandar:hover{text-decoration:underline}
 .combina{margin-top:22px;padding-top:18px;border-top:1px solid var(--linha)}
-.combina h3{font:800 17px Nunito,sans-serif;margin:0 0 10px}
+.combina h3{font:800 17px "Bricolage Grotesque",sans-serif;margin:0 0 10px}
 .combina-l{display:grid;gap:8px}
 .combina-i{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border:1px solid var(--linha);border-radius:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,background .2s}
 .combina-i:hover{border-color:var(--azul);background:var(--gelo)}
@@ -509,47 +509,58 @@ footer a:hover{text-decoration:underline}
 .entrega-op input{accent-color:var(--azul);width:18px;height:18px;margin:0}
 
 
-/* ===== abertura: o selo Novacasa se monta e abre a loja conforme a rolagem ===== */
+/* ===== abertura: o caminhão da Novacasa chega, descarrega e a loja abre conforme a rolagem ===== */
 .topo{transition:transform .45s var(--suave),border-color .25s,box-shadow .25s}
 .zap-flutua{transition:transform .25s var(--mola),opacity .3s}
 .abre{position:relative}
-.fixa .abre{height:240vh}
+.fixa .abre{height:300vh}
 .na-abre .abre{z-index:31}
 .fixa .abre .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;padding:0 max(5vw,18px);display:flex;align-items:center;overflow:hidden}
 .fixa .abre .hero .miolo{width:100%;padding-bottom:clamp(40px,7vh,80px)}
 .na-abre .topo{transform:translateY(-110%)}
 .na-abre .zap-flutua{opacity:0;pointer-events:none}
-.fixa .fundo-hero::before{top:var(--cy,46%)}
-.raios{position:absolute;left:50%;top:var(--cy,44%);width:max(170vmax,1500px);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(rgb(255 255 255/.07) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 8%,transparent 62%);mask:radial-gradient(closest-side,#000 8%,transparent 62%);opacity:var(--o-raios,1);animation:gira 120s linear infinite;pointer-events:none}
-@keyframes gira{to{rotate:360deg}}
-.aro{position:absolute;left:50%;top:var(--cy,46%);width:min(800px,112vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(calc(1 + var(--aro,0)*1.6));opacity:calc(1 - var(--aro,0)*1.7);pointer-events:none}
-.aro i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#3b2cff,#5ee7ff,#ffe45c,#2be05a,#3b2cff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:aroEntra 1.4s .25s var(--suave) both,gira 16s linear infinite;filter:drop-shadow(0 0 14px rgb(94 231 255/.5))}
-.aro::before{content:"";position:absolute;inset:-36px;border-radius:50%;border:1.5px dashed rgb(255 255 255/.22);animation:gira 70s linear infinite reverse}
-.aro::after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,rgb(94 231 255/.2),transparent)}
-@keyframes aroEntra{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
-body:not(.fixa) .aro,body:not(.fixa) .selo-frase,body:not(.fixa) .rolar-a{display:none}
+.cena{position:absolute;inset:0;pointer-events:none;--estrada:clamp(104px,16vh,160px)}
+body:not(.fixa) .cena,body:not(.fixa) .selo-frase,body:not(.fixa) .rolar-a{display:none}
+.fixa .fundo-hero::before{opacity:calc(.5 + var(--some,0)*.5)}
+.fixa .hero .onda{opacity:var(--some,0)}
+.sol,.nuvem{opacity:calc(1 - var(--some,0))}
+.sol{position:absolute;right:14%;top:13%;width:clamp(70px,8vw,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6c4 0 34%,#ffe45c 35% 52%,rgb(255 228 92/.25) 53%,transparent 70%);animation:solPulsa 5s ease-in-out infinite}
+@keyframes solPulsa{50%{transform:scale(1.06)}}
+.nuvem{position:absolute;height:clamp(26px,3vw,40px);border-radius:99px;background:rgb(255 255 255/.14);animation:nuvem linear infinite}
+.nuvem::before,.nuvem::after{content:"";position:absolute;bottom:40%;border-radius:50%;background:inherit}
+.nuvem::before{left:18%;width:42%;aspect-ratio:1}.nuvem::after{left:46%;width:30%;aspect-ratio:1}
+.nuvem.n1{width:180px;top:16%;left:8%;animation-duration:70s}
+.nuvem.n2{width:120px;top:30%;left:62%;animation-duration:90s;animation-delay:-30s}
+.nuvem.n3{width:150px;top:9%;left:40%;animation-duration:110s;animation-delay:-60s}
+@keyframes nuvem{from{translate:-30vw 0}to{translate:130vw 0}}
+.morros{position:absolute;left:0;right:0;bottom:calc(var(--estrada) - 2px);height:clamp(120px,24vh,240px);transform:translateY(calc(var(--some,0)*60%));opacity:calc(1 - var(--some,0))}
+.morros svg{width:100%;height:100%;display:block}
+.estrada{position:absolute;left:0;right:0;bottom:0;height:var(--estrada);background:linear-gradient(#0d0a6e,#07005a);border-top:6px solid #2a1cf0;transform:translateY(calc(var(--some,0)*100%))}
+.estrada::before{content:"";position:absolute;left:0;right:0;top:44%;height:6px;background:repeating-linear-gradient(90deg,rgb(255 255 255/.75) 0 44px,transparent 44px 92px)}
+.caminhao{position:absolute;left:50%;bottom:calc(var(--estrada)*.34);width:min(740px,92vw,88vh);transform:translateX(-50%);will-change:transform}
+.caminhao svg{display:block;width:100%;height:auto;overflow:visible}
+.cm-rampa{transform-box:view-box;transform-origin:24px 236px}
+.roda{transform-box:fill-box;transform-origin:center}
 .lv-palco{position:relative;transform-origin:50% 50%;will-change:transform}
-.selo-frase{position:absolute;left:50%;top:calc(100% + 4px);translate:-50% 0;margin:0;white-space:nowrap;font:italic 800 clamp(22px,2.6vw,32px)/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;color:var(--neon);text-shadow:0 6px 22px rgb(43 224 90/.35)}
+.selo-frase{position:absolute;left:50%;top:calc(100% + 2px);translate:-50% 0;margin:0;white-space:nowrap;font:italic 800 clamp(22px,2.6vw,32px)/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;color:var(--neon);text-shadow:0 6px 22px rgb(43 224 90/.35)}
 .selo-frase span{display:block;animation:sobe .9s 1.7s var(--suave) both}
-.rolar-a{position:absolute;left:50%;bottom:clamp(62px,8vh,96px);translate:-50% 0;z-index:6;display:grid;justify-items:center;gap:10px;color:#dcdaff;font-weight:700;font-size:15px}
-.rolar-a>span{display:grid;justify-items:center;gap:10px;padding:10px 18px 12px;border-radius:22px;background:rgb(8 0 110/.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:sobe .9s 2.3s var(--suave) both}
-.rolar-a i{width:24px;height:38px;border:2px solid rgb(255 255 255/.6);border-radius:14px;position:relative}
-.rolar-a i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:roda 1.8s ease-in-out infinite}
-@keyframes roda{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.rolar-a{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:6;color:#dcdaff;font-weight:700;font-size:14.5px}
+.rolar-a>span{display:flex;align-items:center;gap:10px;white-space:nowrap;animation:sobe .9s 2.4s var(--suave) both}
+.rolar-a i{width:20px;height:32px;border:2px solid rgb(255 255 255/.6);border-radius:12px;position:relative;flex:none}
+.rolar-a i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:roda 1.8s ease-in-out infinite}
+@keyframes roda{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 .orb{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);will-change:transform}
 .fixa .orb{left:0!important;top:0!important}
-.confete{position:absolute;z-index:4;pointer-events:none}
+.fixa .orb .bolha{animation:none;opacity:1}
 @media(max-width:980px){body:not(.fixa) .orb.lado{display:none}}
 @media(max-width:700px){body:not(.fixa) .orb{display:none}}
-@media(max-width:600px){.fixa .abre{height:210vh}.selo-frase{font-size:21px}}
+@media(max-width:600px){.fixa .abre{height:260vh}.selo-frase{font-size:21px}.sol{right:8%;top:44%}}
 @media(max-height:780px){.fixa .hero .logo-vivo{width:min(400px,72vw);margin-bottom:10px}.fixa .hero .lv-reflexo{display:none}.fixa .hero h1{font-size:clamp(26px,3.4vw,40px)}.fixa .hero p.lead{margin:10px auto 18px}.fixa .hero .atalhos{margin-top:14px}}
 @media(max-height:700px) and (max-width:600px){.fixa .hero p.lead{display:none}.fixa .hero .busca{margin-top:16px}}
-@media(prefers-reduced-motion:reduce){.raios{animation:none}}
 
 /* assinatura das seções: o telhado com as cores da borda do logo */
 .titulo::before{content:"";display:block;width:48px;height:15px;margin-bottom:14px;background:linear-gradient(90deg,#3b2cff,#5ee7ff 55%,#ffe45c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M3 12.5L24 2.5l21 10' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M3 12.5L24 2.5l21 10' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .titulo.festival::before{display:none}
-footer{border-top:5px solid;border-image:linear-gradient(90deg,#3b2cff,#5ee7ff,#ffe45c,#2be05a) 1}
 
 /* como comprar: cartões com ícone e ondas nas bordas */
 .como.faixa{padding-block:clamp(110px,11vw,160px)}
@@ -566,7 +577,7 @@ footer{border-top:5px solid;border-image:linear-gradient(90deg,#3b2cff,#5ee7ff,#
 .corre{overflow:hidden;background:var(--azul);color:#fff;padding:14px 0;transform:rotate(-1.2deg);margin:0 -20px}
 .corre-t{display:flex;width:max-content;animation:corre 38s linear infinite}
 .corre:hover .corre-t{animation-play-state:paused}
-.corre-t span{display:inline-flex;align-items:center;gap:14px;padding:0 22px;font:italic 800 clamp(20px,2.4vw,28px)/1 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.corre-t span{display:inline-flex;align-items:center;gap:14px;padding:0 22px;font:italic 800 clamp(20px,2.4vw,28px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
 .corre-t span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--neon);margin-left:22px}
 @keyframes corre{to{transform:translateX(-50%)}}
 
@@ -626,7 +637,7 @@ body.pedido-aberto .painel{transform:none}
 .pedido-vazio svg{width:140px;margin:0 auto 12px;display:block}
 .fecho{border-top:1px solid var(--linha);padding:16px 22px 22px;display:grid;gap:12px}
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.total b{font:900 28px/1 Nunito,sans-serif}
+.total b{font:900 28px/1 "Bricolage Grotesque",sans-serif}
 .total small{display:block;color:var(--verde2);font-weight:700;text-align:right;margin-top:4px}
 .fecho label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .fecho input,.fecho select{min-height:46px;border:1px solid var(--linha);border-radius:12px;padding:0 12px;background:#fff;font-size:16px}
@@ -650,6 +661,105 @@ body.pedido-aberto .zap-flutua{display:none}
 
 @media(max-width:560px){.grade{grid-template-columns:1fr 1fr;gap:12px}.grade .produto .corpo{padding:12px}.grade .produto h3{font-size:15px}.grade .preco .vista{font-size:19px}.grade .produto .det,.grade .produto .cat-nome,.grade .preco .vista small{display:none}.grade .produto .acoes .botao{font-size:13.5px;min-height:42px;padding:0 8px;white-space:normal;line-height:1.2}.grade .preco .parc{font-size:12.5px}.etiq{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.revela,.entra,.bolha{opacity:1;transform:none}.splash{display:none}.logo-vivo path{opacity:1!important}.lv-reflexo{opacity:1!important}.passos li::before,.passos::before{transform:none}}
+
+/* ===================== visual 2.0: painéis arredondados sobre a névoa ===================== */
+:root{--nevoa:#eef0fa;--raio:36px;--tit:"Bricolage Grotesque",Figtree,sans-serif;--borda:#e7e9f6}
+html{scroll-padding-top:110px}
+body{background:var(--nevoa)}
+h1,h2,h3{font-family:var(--tit);letter-spacing:-.025em}
+.titulo{font-size:clamp(34px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.sub{font-size:17.5px;margin-top:14px}
+.botao,.abrir-pedido,.setas button,select.ordem,.abas-cat button,.lista-cid button,.abas-amb,.abas-amb button,.luz,.etiq,.produto .ver,.atalhos button{border-radius:99px}
+.faixa{padding:clamp(52px,6.5vw,104px) clamp(18px,4.5vw,72px)}
+main>section.faixa{margin:14px clamp(8px,1.2vw,18px) 0;border-radius:var(--raio);background:#fff;position:relative}
+main>section.faixa.ofertas,main>section.faixa.como,main>section.faixa.seguro,main>section.faixa.amb{overflow:clip}
+/* topo flutuante */
+.topo{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:10px clamp(8px,1.2vw,18px) 0}
+.topo .miolo{background:rgb(255 255 255/.84);backdrop-filter:saturate(1.7) blur(18px);-webkit-backdrop-filter:saturate(1.7) blur(18px);border-radius:24px;min-height:68px;padding:0 10px 0 22px;box-shadow:0 1px 0 rgb(18 0 200/.05),0 12px 34px rgb(18 0 200/.09);transition:box-shadow .3s}
+.topo.rolou{box-shadow:none;border-color:transparent}
+.topo.rolou .miolo{box-shadow:0 1px 0 rgb(18 0 200/.06),0 16px 40px rgb(18 0 200/.14)}
+.progresso{left:clamp(30px,3vw,40px);right:clamp(30px,3vw,40px);width:auto;bottom:0;border-radius:2px}
+.topo nav a{border-radius:99px;font-weight:600}
+.abrir-pedido{min-height:50px;padding:0 20px}
+.barra{top:88px;border-radius:20px}
+/* confiança: faixa de garantias */
+.confianca ul{border-radius:30px;padding:8px}
+.confianca i{border-radius:16px;background:var(--nevoa)}
+.confianca b{font-weight:800;letter-spacing:-.01em}
+/* categorias em mosaico */
+.cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cat{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--nevoa);border-radius:30px;padding:20px 22px 22px}
+.cat::before{display:none}
+.cat svg{width:100%;margin:4px 0 12px;flex:1}
+.cat b{font:800 23px/1.05 var(--tit);letter-spacing:-.03em;margin:0}
+.cat small{margin-top:4px}
+.cat::after{content:"";position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231200c8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .35s var(--mola)}
+.cat:hover::after{transform:rotate(45deg) scale(1.08)}
+.cats .cat:first-child{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#e3e5ff,#f4f5ff)}
+.cats .cat:first-child svg{width:86%;align-self:center;margin:auto}
+.cats .cat:first-child b{font-size:clamp(30px,3vw,42px)}
+.cat:hover{background:var(--azul)!important}
+@media(max-width:980px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cats .cat:first-child{grid-row:auto}}
+@media(max-width:560px){.cat b{font-size:19px}.cat{padding:16px 16px 18px;border-radius:24px}.cat::after{width:30px;height:30px;right:12px;top:12px;background-size:15px}}
+/* cartões de produto */
+.produto{border:1px solid var(--borda);border-radius:30px}
+.produto:hover{border-color:transparent;box-shadow:0 2px 6px rgb(13 13 43/.05),0 26px 56px rgb(18 0 200/.14)}
+.produto .foto{margin:8px 8px 0;border-radius:24px;background:radial-gradient(110% 90% at 50% 25%,#fff 0,var(--nevoa) 70%)}
+.produto .corpo{padding:16px 20px 20px}
+.produto h3{font:700 18.5px/1.22 var(--tit);letter-spacing:-.02em}
+.preco .vista{font:800 30px/1.05 var(--tit);letter-spacing:-.035em}
+.etiquetas{left:18px;top:18px}
+.etiq{padding:5px 11px}
+.ofertas .produto{border-radius:30px}
+.ofertas .preco{border-radius:22px;margin:auto -10px 0;padding:14px 16px 14px}
+.ofertas .produto .acoes{background:none;margin:0;padding:12px 0 4px}
+.ofertas .produto .corpo{padding:16px 18px 16px}
+/* ofertas */
+main>section.faixa.ofertas{background:radial-gradient(80% 120% at 100% 0%,#3a2cff 0%,transparent 60%),linear-gradient(160deg,#2418f2 0%,var(--azul) 45%,#0a0080 100%)}
+/* simulador */
+.bolso{background:#fff}
+.bolso-ctrl{background:var(--nevoa);box-shadow:none;border-radius:30px}
+.mini-p{border-radius:22px;border-color:var(--borda)}
+.mini-p .tx b{font-family:var(--tit);font-weight:700;letter-spacing:-.01em}
+/* catálogo */
+.abas-cat button{border-color:var(--borda)}
+.vazio{border-radius:30px;background:var(--nevoa)}
+/* combos em painel escuro */
+.amb{background:var(--noite)!important;color:#fff}
+.amb .titulo{color:#fff}.amb .sub{color:#b9b7ee}
+.amb .abas-amb{background:rgb(255 255 255/.08);box-shadow:none}
+.amb .abas-amb button{color:#c9c6ff}
+.amb .abas-amb button[aria-selected=true]{background:#fff;color:var(--azul)}
+.amb .luz{background:rgb(255 255 255/.1);color:#fff;box-shadow:none}
+.amb .luz[aria-pressed=true]{background:#fff;color:var(--noite)}
+.amb .dica-arraste{color:#b9b7ee}
+.casa{border-radius:30px;box-shadow:0 30px 70px rgb(0 0 0/.35)}
+.combo{border-radius:30px;background:linear-gradient(165deg,#2a1cf0,var(--azul) 55%,#0e00a8)}
+.combo h3{font-weight:800;letter-spacing:-.03em}
+.combo .por{font-weight:800;letter-spacing:-.04em}
+/* segurança */
+.razao{border:0;background:var(--nevoa);border-radius:26px}
+.razao:hover{background:#fff;box-shadow:0 0 0 1px var(--borda),0 20px 44px rgb(18 0 200/.1)}
+.razao i{border-radius:14px}
+.selo-grande .disco{background:radial-gradient(circle at 30% 25%,#3a2cff,var(--azul) 60%)}
+/* como comprar */
+.onda-c{display:none}
+.como.faixa{padding-block:clamp(52px,6.5vw,104px)}
+main>section.faixa.como{background:radial-gradient(70% 120% at 0% 100%,#2a1cf0 0%,transparent 60%),var(--azul)}
+/* lojas */
+.mapa{border-radius:30px}
+.ficha{border:0;background:var(--nevoa);border-radius:30px;padding:28px}
+.ficha h3{font-weight:800;letter-spacing:-.03em}
+.lista-cid button{border-color:var(--borda)}
+/* dúvidas */
+.faq{background:var(--nevoa);box-shadow:none;border-radius:30px}
+.faq details+details{border-color:#dfe2f3}
+.faq summary{font:700 18.5px/1.3 var(--tit);letter-spacing:-.015em}
+.faq summary i{background:#fff}
+/* rodapé em painel */
+footer{margin:14px clamp(8px,1.2vw,18px) clamp(8px,1.2vw,18px);border-radius:var(--raio);background:linear-gradient(90deg,#3b2cff,#5ee7ff,#ffe45c,#2be05a) top/100% 5px no-repeat,var(--noite)}
+footer h4{font-family:var(--tit);letter-spacing:-.01em}
+@media(max-width:600px){:root{--raio:28px}main>section.faixa{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -678,7 +788,37 @@ body.pedido-aberto .zap-flutua{display:none}
 <main>
 <div class="abre" id="abre">
 <section class="hero faixa" id="inicio">
-  <div class="fundo-hero" aria-hidden="true"><div class="raios"></div><div class="aro"><i></i></div><div class="flutuantes" id="flutuantes"></div>
+  <div class="fundo-hero" aria-hidden="true"><div class="cena">
+    <span class="sol"></span><span class="nuvem n1"></span><span class="nuvem n2"></span><span class="nuvem n3"></span>
+    <div class="morros" id="morros"></div>
+    <div class="estrada"></div>
+    <div class="caminhao" id="caminhao"><svg viewBox="0 0 640 300">
+      <ellipse cx="320" cy="290" rx="310" ry="10" fill="#000" opacity=".28"/>
+      <g class="cm-corpo">
+        <rect x="30" y="232" width="560" height="20" rx="8" fill="#0b0a3e"/>
+        <path d="M24 38a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v198H24z" fill="#fff"/>
+        <path d="M24 38a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v8H24z" fill="#e9ebff"/>
+        <image href="marca/logo-azul.svg" x="74" y="66" width="320" height="85"/>
+        <text x="234" y="178" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="21" fill="#1200c8">Entrega e montagem</text>
+        <rect x="24" y="196" width="420" height="6" fill="#2be05a"/>
+        <path d="M24 202h420v34H24z" fill="#1200c8"/>
+        <rect x="444" y="150" width="12" height="86" fill="#0b0a3e"/>
+        <path d="M456 236V94a16 16 0 0 1 16-16h66c11 0 20 5 26 14l40 64c5 7 7 15 7 23v57z" fill="#1200c8"/>
+        <path d="M474 98h60c7 0 12 3 15 9l30 50H474z" fill="#bfe9ff"/>
+        <path d="M494 104l-14 46M520 104l-14 46" stroke="#fff" stroke-width="6" opacity=".5"/>
+        <path d="M472 172h128" stroke="#0b0090" stroke-width="3"/>
+        <rect x="484" y="180" width="22" height="6" rx="3" fill="#dfe2ff"/>
+        <path d="M456 206h150v8H456z" fill="#fff" opacity=".9"/>
+        <rect x="598" y="186" width="14" height="18" rx="4" fill="#ffe45c"/>
+        <rect x="566" y="226" width="56" height="16" rx="6" fill="#0b0a3e"/>
+        <path d="M88 236a52 52 0 0 1 104 0M466 236a52 52 0 0 1 104 0" fill="#0b0a3e"/>
+      </g>
+      <g class="cm-rampa"><rect x="14" y="28" width="12" height="208" rx="4" fill="#dfe2f5"/><path d="M17 50v170" stroke="#b9bde0" stroke-width="2" stroke-dasharray="6 10"/></g>
+      <g class="roda"><circle cx="140" cy="250" r="34" fill="#14143c"/><circle cx="140" cy="250" r="16" fill="#dfe2f5"/><path d="M140 236v28M126 250h28" stroke="#14143c" stroke-width="4"/></g>
+      <g class="roda"><circle cx="518" cy="250" r="34" fill="#14143c"/><circle cx="518" cy="250" r="16" fill="#dfe2f5"/><path d="M518 236v28M504 250h28" stroke="#14143c" stroke-width="4"/></g>
+    </svg></div>
+  </div>
+  <div class="flutuantes" id="flutuantes"></div>
   <div class="onda"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 60C240 100 480 100 720 70S1200 20 1440 50V100H0z" fill="#fff"/></svg></div></div>
   <div class="miolo">
     <div class="lv-palco" id="lvPalco"><div class="logo-vivo" id="logoVivo" role="img" aria-label="Lojas Novacasa – Móveis & Eletro"><div class="lv-inclina"><div class="lv-boia" id="lvBoia"><span class="lv-brilho"></span></div><div class="lv-reflexo" aria-hidden="true"><img src="marca/logo-branco.svg" alt=""></div></div></div><p class="selo-frase" aria-hidden="true"><span id="seloFrase">Móveis, eletro e celulares em até 24x</span></p></div>
@@ -687,7 +827,7 @@ body.pedido-aberto .zap-flutua{display:none}
     <div class="busca entra" style="animation-delay:.35s" data-busca data-grande></div>
     <div class="atalhos entra" style="animation-delay:.45s" id="atalhos"></div>
   </div>
-  <div class="rolar-a" aria-hidden="true"><span>Role para entrar na loja<i></i></span></div>
+  <div class="rolar-a" aria-hidden="true"><span><i></i>Role para descarregar o caminhão</span></div>
 </section>
 </div>
 
@@ -952,19 +1092,26 @@ addEventListener("scroll", () => {
   $("#topo").classList.toggle("com-busca", h < 70);
 }, { passive:true });
 
-/* ---------- abertura: o selo Novacasa se monta e, ao rolar, abre a loja ---------- */
+/* ---------- abertura: o caminhão da Novacasa chega, descarrega os produtos e a loja abre ---------- */
 {
   const abre = $("#abre"), hero = $("#inicio"), palco = $("#lvPalco"), miolo = hero.querySelector(".miolo");
+  const cam = $("#caminhao"), corpo = cam.querySelector(".cm-corpo"), rampa = cam.querySelector(".cm-rampa"), rodas = [...cam.querySelectorAll(".roda")];
   $("#seloFrase").textContent = `Móveis, eletro e celulares em até ${LOJA.parcelasCrediario}x`;
+  // casinhas no morro do fundo: a cidade esperando a entrega
+  $("#morros").innerHTML = `<svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 150C160 90 300 70 470 110S760 60 930 90s330 40 510 0V260H0z" fill="#3a2cff" opacity=".55"/>
+    ${[[250,96],[318,88],[1010,84],[1080,92],[1150,86]].map(([x,y]) => `<g transform="translate(${x} ${y})"><path d="M0 22L18 6l18 16v24H0z" fill="#fff" opacity=".92"/><rect x="13" y="30" width="10" height="16" fill="#ffe45c"/><path d="M-3 23L18 3l21 20" fill="none" stroke="#c9ccff" stroke-width="4" stroke-linejoin="round"/></g>`).join("")}
+    <path d="M0 200C200 140 380 150 560 175S900 150 1080 160s260 20 360-10V260H0z" fill="#1d0fe0"/>
+  </svg>`;
   const b = [["sofa",8,18,170,"lado"],["geladeira",4,62,130,"lado"],["celular",18,82,100,""],["tv",84,16,160,"lado"],["cama",88,58,150,"lado"],["fogao",78,84,110,""]];
+  const noCel = [[18,42],[50,38],[82,42],[18,57],[50,54],[82,57]];
   $("#flutuantes").innerHTML = b.map(([k,x,y,t,cl],i) => `<div class="orb ${cl}" style="--t:${t}px;left:${x}%;top:${y}%"><div class="bolha" style="animation-delay:${.7+i*.12}s"><div style="--d:${5+i%3}s;--r:${i%2?3:-3}deg">${svgDesenho(k)}</div></div></div>`).join("");
   const orbs = [...$$("#flutuantes .orb")];
   const textos = [...miolo.children].filter(el => el !== palco);
-  const extras = [$(".selo-frase"), $(".rolar-a")];
   const seg = (p, a, c) => Math.min(1, Math.max(0, (p - a) / (c - a)));
   const suave = x => x * x * (3 - 2 * x);
   const fixa = !calmo && innerHeight >= 560;
-  let p = 0, base = 0, W = 0, H = 0;
+  let p = 0, base = 0, W = 0, H = 0, t0 = 0;
   const medir = () => {
     abre.style.marginTop = -(($("#avisos")?.offsetHeight || 0) + ($("#topo")?.offsetHeight || 0)) + "px";
     W = hero.clientWidth; H = hero.clientHeight;
@@ -972,56 +1119,55 @@ addEventListener("scroll", () => {
   };
   const ler = () => { const total = abre.offsetHeight - innerHeight; p = total > 0 ? Math.min(1, Math.max(0, -abre.getBoundingClientRect().top / total)) : 1; };
   const pintar = t => {
-    const e = suave(seg(p, .05, .58)), cel = W < 700;
-    // o logo começa grande no meio da tela e sobe para o lugar dele
-    const cy = H * .45, dy = (cy - base) * (1 - e), sc = 1 + (cel ? .06 : H < 780 ? .18 : .42) * (1 - e);
-    palco.style.transform = `translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(3)})`;
-    hero.style.setProperty("--cy", (base + dy).toFixed(1) + "px");
-    hero.style.setProperty("--o-raios", (1 - seg(p, .1, .6) * .7).toFixed(3));
-    hero.style.setProperty("--aro", e.toFixed(3));
-    extras.forEach(el => el.style.opacity = (1 - seg(p, .02, .2)).toFixed(3));
-    // título, busca e atalhos sobem um depois do outro
-    textos.forEach((el, i) => { const k = suave(seg(p, .3 + i * .07, .58 + i * .07));
-      el.style.opacity = k.toFixed(3); el.style.transform = k < 1 ? `translateY(${((1 - k) * 44).toFixed(1)}px)` : ""; el.style.visibility = k > 0 ? "" : "hidden"; });
-    // os produtos giram em volta do selo e depois vão para os cantos
-    const ang = t * .00005, rx = Math.min(W * (cel ? .46 : .38), 560), ry = Math.min(H * (cel ? .33 : .36), 320);
+    const cel = W < 700, tw = cam.offsetWidth, th = cam.offsetHeight;
+    // 1. o caminhão entra sozinho ao abrir a página e estaciona no meio
+    const ent = Math.min(1, Math.max(0, (t - t0 - 250) / 2000)), entE = 1 - Math.pow(1 - ent, 3);
+    // 3. depois de descarregar, ele vai embora pela direita
+    const sai = Math.pow(seg(p, .5, .76), 2);
+    const x = -(W / 2 + tw) * (1 - entE) + sai * (W / 2 + tw + 60);
+    const andando = ent < 1 || (sai > 0 && sai < 1);
+    cam.style.transform = `translateX(calc(-50% + ${x.toFixed(1)}px))`;
+    corpo.style.transform = andando ? `translateY(${(Math.sin(t / 55) * 1.6).toFixed(2)}px)` : "";
+    const giro = x / (tw * .056) * 57.3;
+    rodas.forEach(r => r.style.transform = `rotate(${giro.toFixed(1)}deg)`);
+    // 2. a rampa desce e os produtos saem voando um a um
+    const abreR = seg(p, .04, .12) - seg(p, .44, .5);
+    rampa.style.transform = `rotate(${(-104 * suave(Math.max(0, abreR))).toFixed(1)}deg)`;
+    const cr = cam.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+    const sx = cr.left - hr.left + tw * .04, sy = cr.top - hr.top + th * .45;
     orbs.forEach((o, i) => {
-      const a = ang + Math.PI / 6 + i / orbs.length * Math.PI * 2, ox = W / 2 + Math.cos(a) * rx, oy = cy + Math.sin(a) * ry;
-      const fora = cel || (W < 980 && o.classList.contains("lado"));
-      const tx = fora ? W / 2 + (ox - W / 2) * 2.6 : b[i][1] / 100 * W, ty = fora ? cy + (oy - cy) * 2.6 : b[i][2] / 100 * H;
-      const s0 = cel ? .5 : .82, s1 = fora ? .5 : 1, s = s0 + (s1 - s0) * e;
-      o.style.transform = `translate(${(ox + (tx - ox) * e).toFixed(1)}px,${(oy + (ty - oy) * e).toFixed(1)}px) scale(${s.toFixed(3)})`;
-      o.style.opacity = fora ? (1 - e).toFixed(3) : "";
+      const k = suave(seg(p, .1 + i * .045, .3 + i * .045));
+      const fora = !cel && W < 980 && o.classList.contains("lado");
+      const ex = (cel ? noCel[i][0] : b[i][1]) / 100 * W, ey = (cel ? noCel[i][1] : b[i][2]) / 100 * H;
+      const xx = sx + (ex - sx) * k, yy = sy + (ey - sy) * k - Math.sin(Math.PI * k) * H * .22;
+      const s1 = cel ? .55 : 1, s = .2 + (s1 - .2) * k;
+      o.style.transform = `translate(${xx.toFixed(1)}px,${yy.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${((1 - k) * (i % 2 ? 40 : -40)).toFixed(1)}deg)`;
+      o.style.opacity = k <= 0 ? "0" : (cel || fora) ? (1 - seg(p, .56, .7)).toFixed(3) : "";
     });
+    // 4. o logo sobe para o lugar dele e entram o título, a busca e os atalhos
+    const e = suave(seg(p, .46, .82));
+    const cy = H * (cel ? .25 : .2), dy = (cy - base) * (1 - e), sc = 1 + (cel ? 0 : .08) * (1 - e);
+    palco.style.transform = `translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    hero.style.setProperty("--some", seg(p, .5, .8).toFixed(3));
+    $(".selo-frase").style.opacity = (1 - seg(p, .4, .5)).toFixed(3);
+    $(".rolar-a").style.opacity = (1 - seg(p, .02, .1)).toFixed(3);
+    textos.forEach((el, i) => { const k = suave(seg(p, .58 + i * .06, .82 + i * .05));
+      el.style.opacity = k.toFixed(3); el.style.transform = k < 1 ? `translateY(${((1 - k) * 44).toFixed(1)}px)` : ""; el.style.visibility = k > 0 ? "" : "hidden"; });
     document.body.classList.toggle("na-abre", p < .995 && abre.getBoundingClientRect().bottom > innerHeight + 2);
   };
   if (fixa) {
     document.body.classList.add("fixa");
     textos.forEach(el => el.classList.remove("entra"));
-    medir(); ler(); pintar(0);
+    medir(); ler(); t0 = performance.now(); pintar(t0);
     let vivo = true;
     const laco = t => { if (!vivo) return; ler(); pintar(t); requestAnimationFrame(laco); };
     new IntersectionObserver(([en]) => { const v = en.isIntersecting; if (v && !vivo) { vivo = true; requestAnimationFrame(laco); } vivo = v; }).observe(hero);
     requestAnimationFrame(laco);
     addEventListener("resize", medir); addEventListener("load", medir); document.fonts?.ready.then(medir);
-    // confete quando as letras do logo terminam de cair
-    setTimeout(() => {
-      const r = palco.getBoundingClientRect(), hr = hero.getBoundingClientRect(), cx = r.left + r.width / 2 - hr.left, c0 = r.top + r.height * .42 - hr.top;
-      const cores = ["#ffffff", "#5ee7ff", "#2be05a", "#ffe45c", "#7d74ff"], fundo = hero.querySelector(".fundo-hero");
-      for (let i = 0; i < 70; i++) {
-        const c = document.createElement("i"), w = 6 + Math.random() * 7;
-        c.className = "confete"; c.style.cssText = `left:${cx}px;top:${c0}px;width:${w}px;height:${(w * (Math.random() < .5 ? .45 : 1)).toFixed(1)}px;background:${cores[i % 5]};border-radius:${Math.random() < .4 ? "50%" : "2px"}`;
-        fundo.appendChild(c);
-        const a = Math.random() * Math.PI * 2, d = 160 + Math.random() * Math.min(innerWidth * .5, 560), dx = Math.cos(a) * d, dy = Math.sin(a) * d * .7;
-        c.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 1 }, { transform: `translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) rotate(${(Math.random() * 540).toFixed(0)}deg)`, opacity: 1, offset: .5 },
-          { transform: `translate(${(dx * 1.12).toFixed(0)}px,${(dy + 280).toFixed(0)}px) rotate(${(Math.random() * 900).toFixed(0)}deg)`, opacity: 0 }],
-          { duration: 2200 + Math.random() * 1300, easing: "cubic-bezier(.15,.7,.3,1)", fill: "forwards" }).onfinish = () => c.remove();
-      }
-    }, 1450);
   }
   if (!calmo && matchMedia("(pointer:fine)").matches) {
     const f = $("#flutuantes");
-    hero.addEventListener("pointermove", e => { const r = e.currentTarget.getBoundingClientRect(), dx = (e.clientX - r.left)/r.width - .5, dy = (e.clientY - r.top)/r.height - .5;
+    hero.addEventListener("pointermove", e => { if (document.body.classList.contains("na-abre")) return; const r = e.currentTarget.getBoundingClientRect(), dx = (e.clientX - r.left)/r.width - .5, dy = (e.clientY - r.top)/r.height - .5;
       f.style.transform = `translate(${dx*-24}px, ${dy*-18}px)`; });
     f.style.transition = "transform .6s cubic-bezier(.2,.8,.2,1)";
   }
